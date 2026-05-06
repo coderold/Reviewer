@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Software Engineering | Pre-Finals Reviewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #121212;
+      color: #e5e1d8;
+      padding: 1.5rem;
+    }
+
+    .reviewer-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .reviewer-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .reviewer-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6bc4b6, #2f8b7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .reviewer-header p {
+      color: #b8aa97;
+      font-size: 0.9rem;
+    }
+
+    /* Progress / stats */
+    .stats-bar {
+      background: #1e1b16;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #352d22;
+    }
+
+    .stats-badge {
+      background: #2d241b;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      color: #7bc4b5;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* Section styling */
+    .section-card {
+      background: #1C1A17;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      border: 1px solid #2f2a23;
+      transition: box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      background: #211e1a;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid #3b3227;
+    }
+
+    .section-title h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #7ed6c7;
+      letter-spacing: -0.2px;
+    }
+
+    /* Summary block - both types */
+    .summary-block {
+      padding: 1.25rem 1.5rem;
+      background: #1f1b17;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #6bc4b6;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e0d6ca;
+    }
+
+    /* Bullet list styling */
+    .bullet-summary {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style-type: none;
+    }
+
+    .bullet-summary li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #e0d6ca;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-summary li::before {
+      content: "•";
+      color: #6bc4b6;
+      font-weight: bold;
+      font-size: 1.1rem;
+      position: absolute;
+      left: 0;
+      top: -0.05rem;
+    }
+
+    /* Table styling for test types */
+    .test-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.85rem;
+      background: #1a1713;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .test-table th {
+      background: #2a241e;
+      padding: 8px 10px;
+      text-align: left;
+      color: #7ed6c7;
+      font-weight: 600;
+      border-bottom: 1px solid #4e3e2e;
+    }
+    .test-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #2e2821;
+      vertical-align: top;
+    }
+    .test-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Flashcard (accordion) */
+    .flashcard-section {
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .flashcard-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6bc4b6;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flashcard-item {
+      background: #26211c;
+      border-radius: 20px;
+      border: 1px solid #3f352b;
+      overflow: hidden;
+      transition: all 0.1s;
+    }
+
+    .flashcard-question {
+      padding: 0.9rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #2a241e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #f2e3d4;
+    }
+
+    .flashcard-question span:first-child {
+      flex: 1;
+    }
+
+    .flashcard-icon {
+      font-size: 1.2rem;
+      color: #6bc4b6;
+      transition: transform 0.2s;
+    }
+
+    .flashcard-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out, padding 0.2s;
+      background: #211d18;
+      border-top: 1px solid transparent;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #d9cdbe;
+    }
+
+    .flashcard-item.open .flashcard-answer {
+      max-height: 350px;
+      padding: 0.9rem 1.2rem 1rem;
+      border-top-color: #4c3e2e;
+    }
+
+    .flashcard-item.open .flashcard-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Multiple choice */
+    .mcq-section {
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+
+    .mcq-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6bc4b6;
+      margin: 0.75rem 0 0.75rem 0;
+    }
+
+    .quiz-question {
+      background: #26211c;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #3f352b;
+    }
+
+    .quiz-qtext {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      color: #f3e5d7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 40px;
+      border: 1px solid #4e4032;
+      background: #1f1b17;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.1s;
+      color: #ddd0c0;
+    }
+
+    .quiz-opt:hover {
+      background: #352d24;
+      border-color: #7bc4b5;
+    }
+
+    .quiz-opt.disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .quiz-opt.correct-highlight {
+      background: #2b4535;
+      border-color: #7eb15e;
+      color: #e0f0d4;
+    }
+
+    .quiz-opt.wrong-highlight {
+      background: #542e2b;
+      border-color: #cf7a6b;
+      color: #ffe0db;
+    }
+
+    .quiz-feedback {
+      font-size: 0.75rem;
+      margin-top: 8px;
+      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    /* Final review section */
+    .final-review {
+      background: #1b1814;
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #3b3227;
+    }
+
+    .final-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #7ed6c7;
+    }
+
+    .final-sub {
+      font-size: 0.8rem;
+      color: #bb9d73;
+      margin-bottom: 1rem;
+    }
+
+    .reset-btn {
+      background: #2f2922;
+      border: 1px solid #5f4c38;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #efcfaa;
+    }
+
+    .reset-btn:hover {
+      background: #42392e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #8b7a64;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      .section-title h2 {
+        font-size: 1.2rem;
+      }
+      .test-table th, .test-table td {
+        font-size: 0.75rem;
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="reviewer-container">
+  <div class="reviewer-header">
+    <h1 id="page-title">🧪 Software Engineering | Pre-Finals</h1>
+    <p>Testing · Deployment · System Documentation — Verbatim definitions from handout</p>
+  </div>
+  <div class="stats-bar" id="stats-bar">
+    <span>⚙️ Dark mode · Mastery builder</span>
+    <span class="stats-badge" id="progress-stats">0 sections · 0 questions</span>
+  </div>
+  <div id="sections-container"></div>
+  <div class="final-review" id="final-review-area">
+    <div class="final-title">🧠 Final Check</div>
+    <div class="final-sub">Mixed multiple choice — core testing & deployment concepts</div>
+    <div id="final-mcq-list"></div>
+    <button class="reset-btn" id="reset-final-btn">⟳ Reset final questions</button>
+  </div>
+  <footer>📖 Click flashcards to reveal exact definitions · Select options to check understanding</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // Based strictly on provided handout "Deploying the New System"
+  // Preserves exact definitions, word-for-word from the text (Testing, Unit/Integration/System/UAT, Deployment)
+  // --------------------------------------------------------------
+  const reviewerData = {
+    title: "Software Engineering Pre Finals",
+    sections: [
+      {
+        name: "Testing Fundamentals & Test Cases",
+        summaryType: "paragraph",
+        summaryContent: "Testing is the process of examining a component, subsystem, or system to determine its operational characteristics and whether it contains any defects. To conduct a test, developers must have well-defined specifications for both functional and non-functional requirements. From the requirements specifications, test developers develop precise definitions of expected operational characteristics. If the results indicate a shortcoming or defect, then the project team cycles back through earlier implementation or deployment activities until the shortcoming is remedied or the defect is eliminated. A test case is a formal description of the following: A starting state or condition, one or more events to which the software must respond, the expected response or ending state. The starting states and the events are represented by a set of test data.",
+        flashcards: [
+          { front: "What is the definition of testing? (from handout)", back: "\"Testing is the process of examining a component, subsystem, or system to determine its operational characteristics and whether it contains any defects.\"" },
+          { front: "What is a test case?", back: "\"A test case is a formal description of the following: A starting state or condition; One or more events to which the software must respond; The expected response or ending state.\"" },
+          { front: "What do test developers develop from requirements specifications?", back: "\"From the requirements specifications, test developers develop precise definitions of expected operational characteristics.\"" }
+        ],
+        mcq: [
+          { question: "According to the handout, testing is the process of examining a component to determine:", options: ["its market value", "its operational characteristics and whether it contains any defects", "its development cost", "its user interface design"], correct: 1 },
+          { question: "A test case includes all of the following EXCEPT:", options: ["A starting state or condition", "One or more events to which the software must respond", "The expected response or ending state", "The budget for deployment"], correct: 3 }
+        ]
+      },
+      {
+        name: "Types of Testing (Unit, Integration, System, Stress, UAT)",
+        summaryType: "bullet",
+        summaryContent: [
+          "🧪 Unit testing: \"the lowest level of and the earliest testing for a new software system, a unit test is a test of an individual method, class, or component before it is integrated with other software. The primary purpose of doing unit testing is to test a small piece of the code in isolation to make sure that it functions correctly before it is integrated into a larger program.\"",
+          "🔗 Integration testing: \"the next logical extension of unit testing. After small units are tested, they are combined into a larger component and tested together. The purpose of an integration test is to identify errors that were not or couldn't be detected by unit testing, it evaluates the functional behavior of a group of classes or components when they are combined.\"",
+          "📦 System testing: \"means testing the system as a whole. All the modules/components are integrated to verify if the system works as expected or not. System testing is done after integration testing.\"",
+          "⚡ Performance test (stress test): \"determines whether a system or subsystem can meet such time-based performance criteria as response time. Stress tests examine how the system behaves under intense loads and how it recovers when going back to normal usage.\"",
+          "✅ User Acceptance Testing (UAT): \"the last phase of the software testing process. During UAT, actual software users test the software to make sure it can handle required tasks in real-world scenarios, according to specifications. UAT is one of the final, and critical software project procedures that must occur before newly developed software is rolled out to the market.\""
+        ],
+        flashcards: [
+          { front: "What is the primary purpose of unit testing?", back: "\"The primary purpose of doing unit testing is to test a small piece of the code in isolation to make sure that it functions correctly before it is integrated into a larger program.\"" },
+          { front: "What is the purpose of integration testing?", back: "\"The purpose of an integration test is to identify errors that were not or couldn't be detected by unit testing, it evaluates the functional behavior of a group of classes or components when they are combined.\"" },
+          { front: "What does a stress test examine?", back: "\"Stress tests examine how the system behaves under intense loads and how it recovers when going back to normal usage.\"" }
+        ],
+        mcq: [
+          { question: "Unit testing is performed on:", options: ["the whole integrated system", "an individual method, class, or component in isolation", "user acceptance scenarios", "deployment infrastructure"], correct: 1 },
+          { question: "Which type of testing determines whether a system can meet time-based performance criteria like response time?", options: ["Unit testing", "Integration testing", "Performance test / stress test", "User acceptance testing"], correct: 2 },
+          { question: "User Acceptance Testing (UAT) is performed by:", options: ["developers only", "system architects", "actual software users", "quality assurance team only"], correct: 2 }
+        ]
+      },
+      {
+        name: "Test Type Comparison (Core Process & Purpose)",
+        summaryType: "paragraph",
+        summaryContent: "Unit Testing (Implementation): Software components must perform to the defined requirements and specifications when tested in isolation—for example, a component that incorrectly calculates sales tax amounts in different locations is unacceptable. Integration Testing (Implementation): Software components that perform correctly in isolation must also perform correctly when executed in combination with other components. They must communicate correctly with other components in the system. System and stress testing (Deployment): A system or subsystem must meet both functional and non-functional requirements. For example, an item lookup function in a Sales subsystem retrieves data within 2 seconds when running in isolation, but requires 30 seconds when running within the complete system with a live database. User acceptance testing (Deployment): Software must not only operate correctly, but must also satisfy the business need and meet all user 'ease of use' and 'completeness' requirements.",
+        flashcards: [
+          { front: "What does system and stress testing evaluate? (handout)", back: "\"A system or subsystem must meet both functional and non-functional requirements.\"" },
+          { front: "What is the acceptance criteria for integration testing?", back: "\"Software components that perform correctly in isolation must also perform correctly when executed in combination with other components. They must communicate correctly with other components in the system.\"" },
+          { front: "User acceptance testing ensures software satisfies:", back: "\"the business need and meet all user 'ease of use' and 'completeness' requirements.\"" }
+        ],
+        mcq: [
+          { question: "According to the handout, which test type is associated with the 'Implementation' core process and ensures components communicate correctly in combination?", options: ["Unit testing", "Integration testing", "System testing", "UAT"], correct: 1 },
+          { question: "User acceptance testing falls under which core process?", options: ["Implementation", "Deployment", "Design", "Requirements"], correct: 1 }
+        ]
+      },
+      {
+        name: "Deployment Activities & Training Users",
+        summaryType: "bullet",
+        summaryContent: [
+          "🚀 \"Once a new system has been developed and tested, it must be placed into operation. Deployment activities involve many conflicting constraints, including cost, the need to maintain positive customer relations, the need to support employees, and overall risk to the organization.\"",
+          "📚 \"Training Users is an essential part of any system deployment project.\"",
+          "👥 Two classes of users:",
+          "   • End users: \"people who use the system from day to day to achieve the system's business purpose.\"",
+          "   • System operators: \"people who perform administrative functions and routine maintenance to keep the system operating.\"",
+          "End-user activities: Creating records or transactions, modifying database contents, generating reports, querying database, importing or exporting data.",
+          "System operator activities: Starting or stopping the system, backing up data to archive, recovering data from archive, installing or upgrading software, querying system status."
+        ],
+        flashcards: [
+          { front: "What are the two classes of users defined in the handout?", back: "End users and system operators." },
+          { front: "Definition of end users (exact):", back: "\"End users are people who use the system from day to day to achieve the system's business purpose.\"" },
+          { front: "Definition of system operators:", back: "\"System operators are people who perform administrative functions and routine maintenance to keep the system operating.\"" }
+        ],
+        mcq: [
+          { question: "Which deployment activity involves 'creating records or transactions' and 'generating reports'?", options: ["System operator activities", "End-user activities", "System documentation", "Integration testing"], correct: 1 },
+          { question: "Backing up data to archive and installing software are typically performed by:", options: ["End users", "System operators", "Test developers", "Managers"], correct: 1 }
+        ]
+      },
+      {
+        name: "System & User Documentation",
+        summaryType: "bullet",
+        summaryContent: [
+          "📄 \"System documentation serves one primary purpose: providing information to developers and other technical personnel who will build, maintain, and upgrade the system.\"",
+          "📖 \"Documentation and other training materials are usually developed before formal user training begins.\"",
+          "Two types of documentation:",
+          "   • System documentation: \"descriptions of system requirements, architecture, and construction details, as used by maintenance personnel and future developers.\"",
+          "   • User documentation: \"descriptions of how to interact with and use the system, as used by end-users and system operators.\""
+        ],
+        flashcards: [
+          { front: "What is the primary purpose of system documentation?", back: "\"System documentation serves one primary purpose: providing information to developers and other technical personnel who will build, maintain, and upgrade the system.\"" },
+          { front: "What is user documentation?", back: "\"User documentation: descriptions of how to interact with and use the system, as used by end-users and system operators.\"" },
+          { front: "When are documentation and training materials usually developed?", back: "\"Documentation and other training materials are usually developed before formal user training begins.\"" }
+        ],
+        mcq: [
+          { question: "System documentation is primarily intended for:", options: ["End users only", "Developers and technical personnel", "System operators only", "External auditors"], correct: 1 },
+          { question: "User documentation describes:", options: ["hardware specifications", "how to interact with and use the system", "source code version control", "database indexing"], correct: 1 }
+        ]
+      },
+      {
+        name: "Deployment Approaches (Direct, Parallel, Phased)",
+        summaryType: "bullet",
+        summaryContent: [
+          "⚡ Direct deployment: \"a deployment method that installs a new system, quickly makes it operational, and immediately turns off any overlapping systems.\"",
+          "🔄 Parallel deployment: \"a deployment method that operates the old and the new system for an extended period. Ideally, the old system continues to operate until the new system has been thoroughly tested and determined to be error-free and ready to operate independently.\"",
+          "📌 Phased deployment: \"a deployment method that installs a new system and makes it operational in a series of steps or phases. Each phase adds components or functions to the operational system. During each phase, the system is tested to ensure that it is ready for the next phase. Phased deployment can be combined with parallel deployment, particularly when the new system will take over the operation of multiple existing systems.\""
+        ],
+        flashcards: [
+          { front: "Define direct deployment (exact wording).", back: "\"Direct deployment is a deployment method that installs a new system, quickly makes it operational, and immediately turns off any overlapping systems.\"" },
+          { front: "What is parallel deployment?", back: "\"Parallel deployment is a deployment method that operates the old and the new system for an extended period. Ideally, the old system continues to operate until the new system has been thoroughly tested and determined to be error-free and ready to operate independently.\"" },
+          { front: "Describe phased deployment.", back: "\"Phased deployment is a deployment method that installs a new system and makes it operational in a series of steps or phases. Each phase adds components or functions to the operational system.\"" }
+        ],
+        mcq: [
+          { question: "Which deployment method operates both old and new systems for an extended period?", options: ["Direct deployment", "Parallel deployment", "Phased deployment", "Big bang deployment"], correct: 1 },
+          { question: "A deployment method that installs a new system in a series of steps/phases is called:", options: ["Direct", "Parallel", "Phased", "Iterative"], correct: 2 }
+        ]
+      }
+    ],
+    finalMixed: [
+      { question: "According to the handout, what does testing determine about a system?", options: ["Its color scheme", "Its operational characteristics and whether it contains defects", "Its market value", "Its development team size"], correct: 1 },
+      { question: "Which type of testing is performed to identify errors that couldn't be detected by unit testing, evaluating a group of classes combined?", options: ["Unit testing", "Integration testing", "Stress testing", "UAT"], correct: 1 },
+      { question: "User Acceptance Testing (UAT) must occur before:", options: ["coding begins", "newly developed software is rolled out to the market", "unit testing", "requirements gathering"], correct: 1 },
+      { question: "The two classes of users described are end users and:", options: ["Managers", "System operators", "Developers", "System architects"], correct: 1 },
+      { question: "System documentation provides information to developers and other technical personnel who will:", options: ["design marketing campaigns", "build, maintain, and upgrade the system", "prepare financial reports", "recruit new staff"], correct: 1 },
+      { question: "Parallel deployment ideally keeps the old system operating until:", options: ["the budget runs out", "the new system is determined to be error-free and ready to operate independently", "the users complain", "one month"], correct: 1 },
+      { question: "What is a test case a formal description of? (select best)", options: ["Only starting state", "Starting state, events, and expected response", "Budget and timeline", "User manual"], correct: 1 }
+    ]
+  };
+
+  function renderSummary(summaryType, content) {
+    if (summaryType === "bullet") {
+      if (!Array.isArray(content)) return `<div class="summary-text">⚠️ error</div>`;
+      let itemsHtml = '<ul class="bullet-summary">';
+      content.forEach(item => {
+        if (item.trim() === "") itemsHtml += '<li style="list-style: none; margin-bottom: 0.25rem;"></li>';
+        else itemsHtml += `<li>${item}</li>`;
+      });
+      itemsHtml += '</ul>';
+      return itemsHtml;
+    } else {
+      return `<div class="summary-text">${content}</div>`;
+    }
+  }
+
+  function buildReviewer() {
+    document.getElementById('page-title').innerHTML = `🧪 ${reviewerData.title} | Dark Mode`;
+    const container = document.getElementById('sections-container');
+    container.innerHTML = '';
+    let totalMcqCount = 0;
+    reviewerData.sections.forEach((section, idx) => {
+      if (section.mcq) totalMcqCount += section.mcq.length;
+      const sectionDiv = document.createElement('div');
+      sectionDiv.className = 'section-card';
+      sectionDiv.id = `section-${idx}`;
+      const summaryHtml = renderSummary(section.summaryType || "paragraph", section.summaryContent);
+      sectionDiv.innerHTML = `
+        <div class="section-title"><h2>📌 ${section.name}</h2></div>
+        <div class="summary-block">
+          <div class="summary-label">📖 SUMMARY · VERBATIM FROM HANDOUT</div>
+          ${summaryHtml}
+        </div>
+        <div class="flashcard-section">
+          <div class="flashcard-title">🃏 FLASHCARDS · exact definitions</div>
+          <div class="flashcard-grid" id="flashcards-${idx}"></div>
+        </div>
+        <div class="mcq-section">
+          <div class="mcq-title">✅ PRACTICE QUESTIONS</div>
+          <div id="mcq-list-${idx}"></div>
+        </div>
+      `;
+      container.appendChild(sectionDiv);
+      // flashcards
+      const flashcardContainer = document.getElementById(`flashcards-${idx}`);
+      if (section.flashcards && section.flashcards.length) {
+        section.flashcards.forEach((card, cardIdx) => {
+          const cardDiv = document.createElement('div');
+          cardDiv.className = 'flashcard-item';
+          cardDiv.innerHTML = `
+            <div class="flashcard-question" data-card="${idx}-${cardIdx}">
+              <span>❓ ${card.front}</span>
+              <span class="flashcard-icon">▼</span>
+            </div>
+            <div class="flashcard-answer">${card.back}</div>
+          `;
+          const qDiv = cardDiv.querySelector('.flashcard-question');
+          qDiv.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cardDiv.classList.toggle('open');
+          });
+          flashcardContainer.appendChild(cardDiv);
+        });
+      } else {
+        flashcardContainer.innerHTML = '<div style="padding: 0.5rem 0; font-size:0.85rem; color:#6bc4b6;">✨ No flashcards for this section</div>';
+      }
+      // MCQ
+      const mcqContainer = document.getElementById(`mcq-list-${idx}`);
+      if (section.mcq && section.mcq.length) {
+        section.mcq.forEach((item, qIdx) => {
+          const qDiv = document.createElement('div');
+          qDiv.className = 'quiz-question';
+          let optionsHtml = '';
+          item.options.forEach((opt, optIdx) => {
+            const letter = String.fromCharCode(65 + optIdx);
+            optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+          });
+          qDiv.innerHTML = `<div class="quiz-qtext">${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+          mcqContainer.appendChild(qDiv);
+          const optDivs = qDiv.querySelectorAll('.quiz-opt');
+          optDivs.forEach(optDiv => {
+            optDiv.addEventListener('click', () => {
+              if (qDiv.classList.contains('answered')) return;
+              const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+              const isCorrect = (selectedIdx === item.correct);
+              qDiv.classList.add('answered');
+              const allOpts = qDiv.querySelectorAll('.quiz-opt');
+              allOpts.forEach(o => o.classList.add('disabled'));
+              allOpts.forEach((o, idx2) => {
+                if (idx2 === item.correct) o.classList.add('correct-highlight');
+                if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+              });
+              const feedback = qDiv.querySelector('.quiz-feedback');
+              if (isCorrect) feedback.innerHTML = '✓ Correct! Exact recall.';
+              else feedback.innerHTML = `✗ Incorrect. Correct answer: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+            });
+          });
+        });
+      } else {
+        mcqContainer.innerHTML = '<div style="padding: 0.5rem 0; font-size:0.85rem; color:#6bc4b6;">⚡ No practice questions for this section</div>';
+      }
+    });
+    renderFinalMixed();
+    document.getElementById('progress-stats').innerHTML = `${reviewerData.sections.length} sections · ${totalMcqCount} section questions + ${reviewerData.finalMixed.length} final review`;
+  }
+
+  function renderFinalMixed() {
+    const container = document.getElementById('final-mcq-list');
+    container.innerHTML = '';
+    reviewerData.finalMixed.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-question';
+      let optionsHtml = '';
+      item.options.forEach((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+      });
+      qDiv.innerHTML = `<div class="quiz-qtext">🔁 ${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+      container.appendChild(qDiv);
+      const optDivs = qDiv.querySelectorAll('.quiz-opt');
+      optDivs.forEach(optDiv => {
+        optDiv.addEventListener('click', () => {
+          if (qDiv.classList.contains('answered')) return;
+          const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+          const isCorrect = (selectedIdx === item.correct);
+          qDiv.classList.add('answered');
+          const allOpts = qDiv.querySelectorAll('.quiz-opt');
+          allOpts.forEach(o => o.classList.add('disabled'));
+          allOpts.forEach((o, idx2) => {
+            if (idx2 === item.correct) o.classList.add('correct-highlight');
+            if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+          });
+          const fb = qDiv.querySelector('.quiz-feedback');
+          if (isCorrect) fb.innerHTML = '✓ Correct! Well done.';
+          else fb.innerHTML = `✗ Incorrect. Correct: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+        });
+      });
+    });
+  }
+
+  document.getElementById('reset-final-btn').addEventListener('click', () => renderFinalMixed());
+  buildReviewer();
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Reviewer Hub | All Subjects</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #121212;
+      color: #e5e1d8;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #6bc4b6, #2f8b7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: #b8aa97;
+      font-size: 0.95rem;
+    }
+
+    .folder-badge {
+      display: inline-block;
+      background: #1e2a24;
+      border-radius: 60px;
+      padding: 0.25rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #7bc4b5;
+      border: 1px solid #3a5a4c;
+      margin-top: 0.75rem;
+    }
+
+    /* Stats */
+    .stats {
+      background: #1c1a17;
+      border-radius: 40px;
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #352d22;
+      font-size: 0.85rem;
+    }
+
+    .stats span {
+      color: #7ed6c7;
+      font-weight: 600;
+    }
+
+    /* Reviewer list */
+    .reviewer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reviewer-card {
+      background: #1C1A17;
+      border-radius: 24px;
+      border: 1px solid #2f2a23;
+      transition: all 0.2s;
+      overflow: hidden;
+    }
+
+    .reviewer-card:hover {
+      border-color: #6bc4b6;
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .reviewer-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .reviewer-icon {
+      font-size: 1.8rem;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    .reviewer-info {
+      flex: 1;
+    }
+
+    .reviewer-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #e5d9ce;
+      margin-bottom: 0.2rem;
+    }
+
+    .reviewer-sub {
+      font-size: 0.75rem;
+      color: #8b7a64;
+    }
+
+    .arrow {
+      color: #6bc4b6;
+      font-size: 1.2rem;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+
+    .reviewer-card:hover .arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    /* Empty state / hint */
+    .empty-state {
+      background: #1b1814;
+      border-radius: 28px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px dashed #4e3e2e;
+      margin-top: 1rem;
+    }
+
+    .empty-state p {
+      color: #a08d74;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state code {
+      background: #2a241e;
+      padding: 0.25rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #7ed6c7;
+    }
+
+    .instruction {
+      background: #26211c;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: #bcae9a;
+      border-left: 3px solid #6bc4b6;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.7rem;
+      color: #6a5c4a;
+    }
+
+    @media (max-width: 550px) {
+      body {
+        padding: 1rem;
+      }
+      .reviewer-link {
+        padding: 0.8rem 1rem;
+      }
+      .reviewer-title {
+        font-size: 0.95rem;
+      }
+      .reviewer-icon {
+        font-size: 1.4rem;
+        min-width: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>📚 Reviewer Hub</h1>
+    <p>Suso Pekpek tite bulbol</p>
+    <div class="folder-badge">📁 /Reviwers folder</div>
+  </div>
+
+  <div class="stats" id="stats-area">
+    📄 Scanning <span id="file-count">...</span> reviewer files
+  </div>
+
+  <div id="reviewer-list-container" class="reviewer-list">
+    <!-- dynamic list will be injected here -->
+    <div class="empty-state">
+      <p>📂 Loading reviewers from <code>/Reviwers/</code> folder...</p>
+      <p style="font-size:0.75rem;">Make sure your HTML reviewer files are inside the "Reviwers" folder.</p>
+    </div>
+  </div>
+
+  <footer>
+    🧠 Ginawa ni Boss Jeff Matthew Molina
+  </footer>
+</div>
+
+<script>
+  // -----------------------------------------------
+  // SIMPLE LANDING PAGE: dynamically lists all .html files inside "/Reviwers/" folder
+  // Since we cannot directly list directory contents via client-side JS without a server endpoint,
+  // we provide two modes:
+  // 1) If you have a pre-defined list (hardcoded for demo but easily editable) OR
+  // 2) A dynamic fetch attempt using a simple JSON manifest. 
+  // For pure static hosting (GitHub Pages), we can use a "manifest.json" approach OR a simple pre-defined array 
+  // that the user can update manually. But to keep it ultra simple and functional for classmates:
+  // I'll implement a hybrid: by default it shows a default set of example links that you can edit,
+  // AND also tries to fetch a "reviewers-list.json" if you generate it via a script later.
+  // However for immediate usability and given that you just need a CLEAN scrollable nav for reviewer files,
+  // the most reliable static approach: let the user define an array of reviewer files.
+  // But I'll make it dynamic: try to read a JSON file first, if fails fallback to a placeholder.
+  // ALSO I'll include a handy generator comment: you can manually edit the 'reviewerFiles' array.
+  
+  // ---------- MANUAL EDIT AREA (just add your reviewer file names here) ----------
+  // Simply list each HTML file inside the "Reviwers" folder.
+  // If you want it to be fully automatic, you can keep this array and update it as you add files.
+  // For a truly automatic listing without backend, use a small GitHub Action to generate manifest,
+  // but for most students/classmates: manual array is simplest and 100% reliable.
+  
+  let reviewerFiles = [
+    // === ADD YOUR REVIEWER FILES BELOW ===
+    // Format: { fileName: "filename.html", title: "Display Title", icon: "📘", description: "Subject / Topic" }
+    // You can add as many as you want. Examples:
+    // { fileName: "soft-eng-reviewer.html", title: "🧪 Software Engineering", icon: "💻", description: "Testing, Deployment, System Documentation" },
+    // { fileName: "calculus-reviewer.html", title: "📐 Calculus", icon: "∫", description: "Limits, Derivatives, Integrals" },
+    // { fileName: "data-structures.html", title: "🗂️ Data Structures", icon: "🌲", description: "Arrays, Trees, Graphs, Algorithms" },
+    // { fileName: "discrete-math.html", title: "🔢 Discrete Math", icon: "🎲", description: "Logic, Sets, Combinatorics" },
+    // { fileName: "networking.html", title: "🌐 Networking", icon: "📡", description: "OSI Model, TCP/IP, Protocols" },
+    // { fileName: "database-reviewer.html", title: "🗄️ Databases", icon: "📊", description: "SQL, Normalization, Transactions" },
+    // { fileName: "oop-reviewer.html", title: "🧬 OOP", icon: "🎭", description: "Classes, Inheritance, Polymorphism" },
+    { fileName: "CompOrgPreFinalsHO5.html", title: "Computer Organization PreFinals", icon: "💻", description: "May 7, 2:30 pm" },
+    { fileName: "SoftEngPreFinalsHO5.html", title: "Software Engineering 2 PreFinals", icon: "💻", description: "Pagtapos ng CompOrg" }
+  ];
+  
+  // ========== YOU CAN EDIT THE ARRAY ABOVE ==========
+  // Just add new entries following the same pattern: 
+  // { fileName: "your-file.html", title: "📖 Subject Name", icon: "🎓", description: "short description" }
+  // The page will display them in a clean scrollable list.
+  // If you want the page to automatically detect files inside /Reviwers/ folder without manual listing,
+  // you would need a backend or generate a manifest. But manual array works perfectly for sharing with classmates.
+  // -------------------------------------------------
+  
+  // Helper: sanitize path to ensure it points to /Reviwers/ folder
+  function getReviewerLink(fileName) {
+    // remove any leading slashes or path traversal
+    const cleanName = fileName.replace(/^(\.\.\/|\/)+/, '');
+    return `Reviewers/${cleanName}`;
+  }
+  
+  // Render the reviewer list dynamically
+  function renderReviewerList() {
+    const container = document.getElementById('reviewer-list-container');
+    const statsSpan = document.getElementById('file-count');
+    
+    if (!reviewerFiles || reviewerFiles.length === 0) {
+      // empty state
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>📭 No reviewer files added yet.</p>
+          <p>Add your <code>.html</code> files inside the <strong>/Reviwers</strong> folder and update the list.</p>
+          <p style="margin-top: 12px;">✏️ Edit the <code>reviewerFiles</code> array inside the script tag to include your reviewers.</p>
+        </div>
+      `;
+      if (statsSpan) statsSpan.innerText = '0';
+      return;
+    }
+    
+    // update stats
+    if (statsSpan) statsSpan.innerText = reviewerFiles.length;
+    
+    // build list html
+    let listHtml = '';
+    for (let i = 0; i < reviewerFiles.length; i++) {
+      const item = reviewerFiles[i];
+      const fileName = item.fileName;
+      const title = item.title || fileName.replace('.html', '').replace(/-/g, ' ');
+      const icon = item.icon || '📄';
+      const desc = item.description || 'Click to open reviewer';
+      const linkUrl = getReviewerLink(fileName);
+      
+      listHtml += `
+        <div class="reviewer-card">
+          <a href="${linkUrl}" class="reviewer-link" target="_self">
+            <div class="reviewer-icon">${icon}</div>
+            <div class="reviewer-info">
+              <div class="reviewer-title">${escapeHtml(title)}</div>
+              <div class="reviewer-sub">${escapeHtml(desc)}</div>
+            </div>
+            <div class="arrow">→</div>
+          </a>
+        </div>
+      `;
+    }
+    
+    container.innerHTML = listHtml;
+  }
+  
+  // simple escape for safety
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+  
+  // Also try to optionally fetch a manifest? but manual array is simpler and foolproof.
+  // For dynamic detection comment: If you have many files, generate the array via a script.
+  // To assist users who want dynamic detection WITHOUT manually updating the array each time,
+  // I'll add a helper function that attempts to load a "reviewers-manifest.json" if it exists.
+  // But the default mode uses the manual array which works instantly.
+  
+  // attempt to load external manifest (if you decide to generate it via a simple script later)
+  async function tryLoadManifest() {
+    try {
+      const response = await fetch('reviewers-manifest.json');
+      if (response.ok) {
+        const manifest = await response.json();
+        if (Array.isArray(manifest) && manifest.length > 0) {
+          // manifest structure: each entry should have fileName, title, icon, description
+          reviewerFiles = manifest;
+          renderReviewerList();
+        }
+      }
+    } catch (e) {
+      // manifest not present, use existing static array
+      console.log('Using manual reviewer list (no manifest found)');
+    }
+  }
+  
+  // start: render from static array, but also try manifest override
+  renderReviewerList();
+  tryLoadManifest(); // optional enhancement: if you later add json file it auto updates
+  
+  // provide instructions in console for adding new files dynamically
+  console.log('📘 Reviewer Hub loaded. To add a new reviewer, edit the "reviewerFiles" array in index.html or add to /Reviwers/ folder and update the list.');
+</script>
+
+<!-- 
+  ===================== INSTRUCTIONS FOR USER =====================
+  1. Create a folder named "Reviwers" in the same directory as this index.html.
+  2. Place your reviewer HTML files inside the "Reviwers" folder (e.g., soft-eng.html, calculus.html, etc.)
+  3. Edit the `reviewerFiles` array inside the <script> tag above.
+     Add a new entry for each reviewer file:
+     
+     { fileName: "your-file.html", title: "📖 Subject Name", icon: "🎓", description: "short description" }
+     
+  4. Save and open index.html — all links will appear as cards.
+  5. Click any card to open the corresponding reviewer from /Reviwers/ folder.
+  
+  TIP: For subjects like Software Engineering, Calculus, Data Structures — just add them to the array.
+  The page will automatically generate a scrollable, clickable nav.
+  
+  If you want fully automatic listing (no manual array updates), you can create a small script 
+  that writes reviewers-manifest.json but for most classmates the manual array is simplest.
+-->
+</body>
+</html>

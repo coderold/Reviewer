@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Computer Organization | Pre-Finals Reviewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #121212;
+      color: #e5e1d8;
+      padding: 1.5rem;
+    }
+
+    .reviewer-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .reviewer-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .reviewer-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f9a65a, #d96c2b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .reviewer-header p {
+      color: #b8aa97;
+      font-size: 0.9rem;
+    }
+
+    /* Progress / stats */
+    .stats-bar {
+      background: #1e1b16;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #352d22;
+    }
+
+    .stats-badge {
+      background: #2d241b;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      color: #f0b27a;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    /* Section styling */
+    .section-card {
+      background: #1C1A17;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      border: 1px solid #2f2a23;
+      transition: box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      background: #211e1a;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid #3b3227;
+    }
+
+    .section-title h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #f2bc7a;
+      letter-spacing: -0.2px;
+    }
+
+    /* Summary block - both types */
+    .summary-block {
+      padding: 1.25rem 1.5rem;
+      background: #1f1b17;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #e09d52;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e0d6ca;
+    }
+
+    /* Bullet list styling */
+    .bullet-summary {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style-type: none;
+    }
+
+    .bullet-summary li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #e0d6ca;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-summary li::before {
+      content: "•";
+      color: #e09d52;
+      font-weight: bold;
+      font-size: 1.1rem;
+      position: absolute;
+      left: 0;
+      top: -0.05rem;
+    }
+
+    /* Flashcard (accordion) */
+    .flashcard-section {
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .flashcard-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #e09d52;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flashcard-item {
+      background: #26211c;
+      border-radius: 20px;
+      border: 1px solid #3f352b;
+      overflow: hidden;
+      transition: all 0.1s;
+    }
+
+    .flashcard-question {
+      padding: 0.9rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #2a241e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #f2e3d4;
+    }
+
+    .flashcard-question span:first-child {
+      flex: 1;
+    }
+
+    .flashcard-icon {
+      font-size: 1.2rem;
+      color: #e09d52;
+      transition: transform 0.2s;
+    }
+
+    .flashcard-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out, padding 0.2s;
+      background: #211d18;
+      border-top: 1px solid transparent;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #d9cdbe;
+    }
+
+    .flashcard-item.open .flashcard-answer {
+      max-height: 280px;
+      padding: 0.9rem 1.2rem 1rem;
+      border-top-color: #4c3e2e;
+    }
+
+    .flashcard-item.open .flashcard-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Multiple choice */
+    .mcq-section {
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+
+    .mcq-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #e09d52;
+      margin: 0.75rem 0 0.75rem 0;
+    }
+
+    .quiz-question {
+      background: #26211c;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #3f352b;
+    }
+
+    .quiz-qtext {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      color: #f3e5d7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 40px;
+      border: 1px solid #4e4032;
+      background: #1f1b17;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.1s;
+      color: #ddd0c0;
+    }
+
+    .quiz-opt:hover {
+      background: #352d24;
+      border-color: #b48b54;
+    }
+
+    .quiz-opt.disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .quiz-opt.correct-highlight {
+      background: #2b4535;
+      border-color: #7eb15e;
+      color: #e0f0d4;
+    }
+
+    .quiz-opt.wrong-highlight {
+      background: #542e2b;
+      border-color: #cf7a6b;
+      color: #ffe0db;
+    }
+
+    .quiz-feedback {
+      font-size: 0.75rem;
+      margin-top: 8px;
+      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    /* Final review section */
+    .final-review {
+      background: #1b1814;
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #3b3227;
+    }
+
+    .final-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #f2bc7a;
+    }
+
+    .final-sub {
+      font-size: 0.8rem;
+      color: #bb9d73;
+      margin-bottom: 1rem;
+    }
+
+    .reset-btn {
+      background: #2f2922;
+      border: 1px solid #5f4c38;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #efcfaa;
+    }
+
+    .reset-btn:hover {
+      background: #42392e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #8b7a64;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #362e24;
+      margin: 0.5rem 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+      .section-title h2 {
+        font-size: 1.2rem;
+      }
+      .summary-text {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="reviewer-container">
+  <div class="reviewer-header">
+    <h1 id="page-title">🖥️ Computer Organization | Pre-Finals</h1>
+    <p>Procedural · Branch · Loop Instructions | Exact definitions from handout</p>
+  </div>
+  <div class="stats-bar" id="stats-bar">
+    <span>⚙️ Mastery builder · dark mode</span>
+    <span class="stats-badge" id="progress-stats">0 sections · 0 questions</span>
+  </div>
+  <div id="sections-container"></div>
+  <div class="final-review" id="final-review-area">
+    <div class="final-title">🧠 Final Check</div>
+    <div class="final-sub">Mixed multiple choice — review key definitions & instructions</div>
+    <div id="final-mcq-list"></div>
+    <button class="reset-btn" id="reset-final-btn">⟳ Reset final questions</button>
+  </div>
+  <footer>📖 Click flashcards to reveal verbatim definitions · Select answers to self-check</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // Based strictly on provided handout "Computer Organization Pre Finals"
+  // Preserves exact definitions, word-for-word from the text (procedural, branch, loop, jump)
+  // --------------------------------------------------------------
+  const reviewerData = {
+    title: "Computer Organization Pre Finals",
+    sections: [
+      {
+        name: "Procedural Calls & Characteristics",
+        summaryType: "paragraph",
+        summaryContent: "A procedure is a self-contained computer program that is incorporated into a larger program. At any point in the program, the procedure may be invoked or called. The processor is instructed to execute the entire procedure and then return to the point from which the call took place. Procedures are also known as subroutines. A reentrant procedure is a procedure that can be implemented in such a way that more than one process can execute it at the same time without any conflict. Storing the return address in a register or at the start of the called procedure complicates the utilization of the reentrant procedure.",
+        flashcards: [
+          { front: "What is a procedure (definition from handout)?", back: "\"A procedure is a self-contained computer program that is incorporated into a larger program. At any point in the program, the procedure may be invoked or called.\"" },
+          { front: "What is a reentrant procedure?", back: "\"A reentrant procedure is a procedure that can be implemented in such a way that more than one process can execute it at the same time without any conflict.\"" },
+          { front: "What are two other names for a procedure?", back: "Subroutines. (Procedures are also known as subroutines.)" }
+        ],
+        mcq: [
+          { question: "According to the handout, procedures are also known as:", options: ["Subroutines", "Iterations", "Branches", "Macros"], correct: 0 },
+          { question: "Which statement about a reentrant procedure is correct?", options: ["It can only be called once", "More than one process can execute it at the same time without conflict", "It must store return address in a register", "It cannot use stacks"], correct: 1 }
+        ]
+      },
+      {
+        name: "CALL & RET Instructions (x86 / Emu8086)",
+        summaryType: "bullet",
+        summaryContent: [
+          "📞 CALL instruction: Branches from present location to procedure.",
+          "   • Activities when CALL is used: address of next instruction stored in stack; instruction queue emptied; content of IP changed with address of first instruction of procedure.",
+          "   • Near CALL: calls a procedure that is in the same code segment as the CALL instruction.",
+          "   • Far CALL: used to call a procedure from a different segment.",
+          "",
+          "🔁 RET instruction: Returns the control to the place from which a procedure was called. Last instruction in any procedure.",
+          "   • Activities: address of next instruction (previously stored in stack) is fetched, placed inside IP; instruction queue filled again with subsequent instructions.",
+          "",
+          "Specific Emu8086 return instructions: RET (returns from near procedure; replace IP with word from top of stack); if immediate operand present: SP = SP + operand."
+        ],
+        flashcards: [
+          { front: "What happens inside the microprocessor when the CALL instruction is used?", back: "\"The address of the next instruction that exists in the program is stored in the stack. The instruction queue is emptied to accommodate the instructions of the procedure. The content of the instruction pointer (IP) is then changed with the address of the first instruction of the procedure.\"" },
+          { front: "What is a Near CALL?", back: "\"A Near CALL is an instruction to call a procedure that is in the same code segment as the CALL instruction that calls it.\"" },
+          { front: "What is the last instruction in any procedure? (handout)", back: "Return instruction (RET)." }
+        ],
+        mcq: [
+          { question: "What does the RET instruction do?", options: ["Branches to a new procedure", "Returns control to the place from which a procedure was called", "Clears the instruction queue", "Jumps unconditionally"], correct: 1 },
+          { question: "Which type of CALL is used to call a procedure from a different segment?", options: ["Near CALL", "Far CALL", "Short CALL", "Relative CALL"], correct: 1 }
+        ]
+      },
+      {
+        name: "Branch Instructions & Classifications",
+        summaryType: "bullet",
+        summaryContent: [
+          "📌 Branch instruction definition: \"contains the address of the next instruction to be executed as one of its operands\" (Stallings, 2019).",
+          "Classifications:",
+          "   • Direct: The instruction contains the target address.",
+          "   • Indirect: The instruction specifies where the target address is to be found.",
+          "   • Relative: The instruction specifies the differences between the current and the target address.",
+          "",
+          "Target address computed as: constant+address of branch, absolute address given as operand, address found in link register, or address found in count register.",
+          "Two categories:",
+          "   1. Unconditional branches - always result in branching.",
+          "   2. Conditional branches - may or may not cause branching, depending on specified conditions."
+        ],
+        flashcards: [
+          { front: "Definition of a branch instruction (exact):", back: "\"A branch instruction contains the address of the next instruction to be executed as one of its operands.\"" },
+          { front: "What is a conditional branch instruction?", back: "\"Conditional branches - These branch instructions may or may not cause branching, depending on some specified conditions. The address of the next instruction following a conditional branch instruction cannot be confirmed until the branch condition has been evaluated.\"" },
+          { front: "What does an unconditional branch do?", back: "Unconditional branches - These instructions always result in branching." }
+        ],
+        mcq: [
+          { question: "Which type of branch instruction contains the target address directly?", options: ["Indirect", "Relative", "Direct", "Conditional"], correct: 2 },
+          { question: "Which condition is true about conditional branches?", options: ["They always branch", "The target address is fixed", "They may or may not cause branching depending on conditions", "They never change the program counter"], correct: 2 }
+        ]
+      },
+      {
+        name: "Jump Instructions (JMP & Conditional)",
+        summaryType: "bullet",
+        summaryContent: [
+          "🚀 Unconditional Jump Instructions: used to jump on a particular location unconditionally.",
+          "   • Near JMP: targets memory location within same code segment (intra-segment).",
+          "   • Short JMP: targets memory location within same code segment, but the offset is 1byte long.",
+          "   • Far JMP: targets memory location outside the segment (inter-segment), size of instruction pointer is a double word.",
+          "",
+          "⚠️ Conditional Jump Instructions: processor checks for a specific condition for the jump to take place. Status flags tested: C (carry), P (parity), A (auxiliary carry), Z (zero), S (sign), O (overflow).",
+          "Examples from Emu8086:",
+          "   • JA Label: Short jump if 1st operand above 2nd (unsigned) if C=0 and Z=0, then jump.",
+          "   • JAE / JB / JBE / JC / JE / JG / JMP Label (unconditional).",
+          "   • LOOPNE/LOOPNZ: Decrease CX; jump if CX not zero and Z=0.",
+          "   • JMP Label: Unconditional jump; transfers control to another part of the program."
+        ],
+        flashcards: [
+          { front: "What are the three types of unconditional jump instructions?", back: "Near JMP, Short JMP, Far JMP." },
+          { front: "What flags are tested for conditional jumps? (list status bits)", back: "C - carry flag, P - parity flag, A - auxiliary carry flag, Z - zero flag, S - sign flag, and O - overflow flag." },
+          { front: "When does the JA (jump if above) instruction cause a jump?", back: "If C=0 and Z=0, then jump." }
+        ],
+        mcq: [
+          { question: "Which unconditional jump targets a memory location within same code segment with offset of 1byte long?", options: ["Near JMP", "Short JMP", "Far JMP", "Relative JMP"], correct: 1 },
+          { question: "The JMP Label instruction is best described as:", options: ["Conditional jump if zero flag set", "Unconditional jump; transfers control to another part of the program", "Loop instruction", "Far call"], correct: 1 }
+        ]
+      },
+      {
+        name: "Iterations and Looping (x86)",
+        summaryType: "bullet",
+        summaryContent: [
+          "🔄 \"A loop is a block of statements that are repeatedly executed until a specific condition is satisfied. In assembly language, the JMP instruction is commonly used to implement loops. However, the processor instruction set includes a group of loop instructions for implementing iterations conveniently.\" (Naeem, n.d.)",
+          "",
+          "Common x86 iteration instructions:",
+          "   • LOOP Label: Decreases the CX; Jump to label if CX is not zero. Algorithm: CX = CX-1; If CX <= 0 then jump else no jump.",
+          "   • LOOPE/LOOPZ Label: Decreases CX; Jump to label if CX is not zero and Z=1."
+        ],
+        flashcards: [
+          { front: "Definition of a loop (according to handout):", back: "\"A loop is a block of statements that are repeatedly executed until a specific condition is satisfied.\"" },
+          { front: "What does the LOOP instruction do in x86?", back: "Decreases the CX; Jump to label if CX is not zero. Algorithm: CX=CX-1 If CX<=0 then jump else no jump, continue." },
+          { front: "Which instruction is commonly used to implement loops in assembly language?", back: "The JMP instruction." }
+        ],
+        mcq: [
+          { question: "The x86 instruction LOOPE/LOOPZ will jump if:", options: ["CX = 0 and Z=0", "CX not zero and Z=1", "CX = 0 only", "Always jumps"], correct: 1 },
+          { question: "What happens after executing LOOP Label when CX becomes 0?", options: ["Jump occurs", "No jump, continue", "Procedure call", "Stack overflow"], correct: 1 }
+        ]
+      },
+      {
+        name: "Conditional Jump Flags & Descriptions",
+        summaryType: "bullet",
+        summaryContent: [
+          "📊 Conditional jump mnemonics based on status flags (exact from handout):",
+          "   • JC Label: Short jump if carry flag is set to 1 (If C=1 then jump).",
+          "   • JE Label: Short jump if 1st operand is equal to 2nd operand (as set by CMP); either signed or unsigned. If Z=1 then jump.",
+          "   • JG Label: Short jump if 1st operand is greater than 2nd operand (signed). If Z=0 and S=F, then jump.",
+          "   • JNS Label: Short jump if not signed (if positive); If S=0, then jump.",
+          "   • JS Label: Short jump is signed (if negative); If S=1, then jump.",
+          "   • JO Label: Short jump if overflow; If O=1, then jump.",
+          "   • JP Label: Short jump if parity (even) — only 8 low bits checked; If P=1, then jump.",
+          "   • JNP Label: Short jump if no parity (odd); If P=0, then jump.",
+          "   • JCXZ Label: Short jump if CX register is 0."
+        ],
+        flashcards: [
+          { front: "What condition causes a JC (jump if carry) instruction to jump?", back: "If C=1, then jump." },
+          { front: "JE (jump if equal) checks which flag?", back: "Z flag (if Z=1, then jump)." },
+          { front: "What is the purpose of JCXZ Label?", back: "Short jump if CX register is 0." }
+        ],
+        mcq: [
+          { question: "Which conditional jump will execute if the sign flag S=0?", options: ["JS Label", "JNS Label", "JO Label", "JC Label"], correct: 1 },
+          { question: "The instruction JP Label jumps if:", options: ["Parity is odd", "Carry flag is set", "Parity is even (P=1)", "Zero flag is set"], correct: 2 }
+        ]
+      },
+      {
+        name: "Additional Procedural Notes & Stack",
+        summaryType: "bullet",
+        summaryContent: [
+          "📚 The procedure mechanism involves two (2) basic instructions: CALL and RET.",
+          "⏺ To call a procedure from a variety of points, the processor must save the return address so that the return process can take place correctly. The return address can be stored in a register, start of the called procedure, or at the top of the stack.",
+          "🧩 If parameters are passed via register or memory for a reentrant procedure, a specific set of codes must be responsible for saving the parameters so that the register or memory space is available for other procedural calls (Stallings, 2019).",
+          "• All procedure call is matched by a return instruction in the called program."
+        ],
+        flashcards: [
+          { front: "What are the two basic instructions involved in the procedure mechanism?", back: "Call instruction (CALL) and Return instruction (RET)." },
+          { front: "Where can the return address be stored when calling a procedure?", back: "\"The return address can be stored in a register, start of the called procedure, or at the top of the stack.\"" },
+          { front: "What must accompany every procedure call?", back: "\"All procedure call is matched by a return instruction in the called program.\"" }
+        ],
+        mcq: [
+          { question: "The return address for a procedure call can be stored in all EXCEPT:", options: ["A register", "Start of called procedure", "Top of stack", "Data segment register only"], correct: 3 }
+        ]
+      }
+    ],
+    finalMixed: [
+      { question: "Which statement about a procedure is true (handout)?", options: ["It is a self-contained computer program incorporated into a larger program", "It can never be called from multiple locations", "Procedures cannot be nested", "RET is optional"], correct: 0 },
+      { question: "What is the effect of a Near CALL?", options: ["Calls procedure in different segment", "Pushes IP onto stack and jumps to offset in current code segment", "Does not affect the stack", "Always far jump"], correct: 1 },
+      { question: "A relative branch instruction specifies:", options: ["Absolute memory address", "Differences between current and target address", "Address from link register", "Indirect pointer"], correct: 1 },
+      { question: "Which flag combination makes JA (jump if above) condition true?", options: ["C=1", "Z=1", "C=0 and Z=0", "S=0"], correct: 2 },
+      { question: "The JMP unconditional jump that targets memory location outside the segment (inter-segment) is:", options: ["Near JMP", "Short JMP", "Far JMP", "Relative JMP"], correct: 2 },
+      { question: "What does the LOOP instruction use as a counter?", options: ["AX", "BX", "CX", "DX"], correct: 2 },
+      { question: "Which conditional jump checks the parity flag for even parity?", options: ["JNP", "JP", "JPO", "JPE"], correct: 1 },
+      { question: "What does the processor do when a conditional branch condition is NOT satisfied?", options: ["Executes the instruction that follows the conditional branch", "Branches to target", "Calls a procedure", "Resets the flags"], correct: 0 }
+    ]
+  };
+
+  function renderSummary(summaryType, content) {
+    if (summaryType === "bullet") {
+      if (!Array.isArray(content)) return `<div class="summary-text">⚠️ error</div>`;
+      let itemsHtml = '<ul class="bullet-summary">';
+      content.forEach(item => {
+        if (item.trim() === "") itemsHtml += '<li style="list-style: none; margin-bottom: 0.25rem;"></li>';
+        else itemsHtml += `<li>${item}</li>`;
+      });
+      itemsHtml += '</ul>';
+      return itemsHtml;
+    } else {
+      return `<div class="summary-text">${content}</div>`;
+    }
+  }
+
+  function buildReviewer() {
+    document.getElementById('page-title').innerHTML = `🖥️ ${reviewerData.title} | Dark Mode`;
+    const container = document.getElementById('sections-container');
+    container.innerHTML = '';
+    let totalMcqCount = 0;
+    reviewerData.sections.forEach((section, idx) => {
+      if (section.mcq) totalMcqCount += section.mcq.length;
+      const sectionDiv = document.createElement('div');
+      sectionDiv.className = 'section-card';
+      sectionDiv.id = `section-${idx}`;
+      const summaryHtml = renderSummary(section.summaryType || "paragraph", section.summaryContent);
+      sectionDiv.innerHTML = `
+        <div class="section-title"><h2>📌 ${section.name}</h2></div>
+        <div class="summary-block">
+          <div class="summary-label">📖 SUMMARY (verbatim from handout)</div>
+          ${summaryHtml}
+        </div>
+        <div class="flashcard-section">
+          <div class="flashcard-title">🃏 FLASHCARDS · exact definitions</div>
+          <div class="flashcard-grid" id="flashcards-${idx}"></div>
+        </div>
+        <div class="mcq-section">
+          <div class="mcq-title">✅ PRACTICE QUESTIONS</div>
+          <div id="mcq-list-${idx}"></div>
+        </div>
+      `;
+      container.appendChild(sectionDiv);
+      // flashcards rendering
+      const flashcardContainer = document.getElementById(`flashcards-${idx}`);
+      if (section.flashcards && section.flashcards.length) {
+        section.flashcards.forEach((card, cardIdx) => {
+          const cardDiv = document.createElement('div');
+          cardDiv.className = 'flashcard-item';
+          cardDiv.innerHTML = `
+            <div class="flashcard-question" data-card="${idx}-${cardIdx}">
+              <span>❓ ${card.front}</span>
+              <span class="flashcard-icon">▼</span>
+            </div>
+            <div class="flashcard-answer">${card.back}</div>
+          `;
+          const qDiv = cardDiv.querySelector('.flashcard-question');
+          qDiv.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cardDiv.classList.toggle('open');
+          });
+          flashcardContainer.appendChild(cardDiv);
+        });
+      } else {
+        flashcardContainer.innerHTML = '<div style="padding: 0.5rem 0; font-size:0.85rem; color:#b68b54;">✨ No flashcards for this section</div>';
+      }
+      // MCQ
+      const mcqContainer = document.getElementById(`mcq-list-${idx}`);
+      if (section.mcq && section.mcq.length) {
+        section.mcq.forEach((item, qIdx) => {
+          const qDiv = document.createElement('div');
+          qDiv.className = 'quiz-question';
+          qDiv.setAttribute('data-qid', `${idx}-${qIdx}`);
+          let optionsHtml = '';
+          item.options.forEach((opt, optIdx) => {
+            const letter = String.fromCharCode(65 + optIdx);
+            optionsHtml += `
+              <div class="quiz-opt" data-optidx="${optIdx}">
+                <strong>${letter}.</strong> ${opt}
+              </div>
+            `;
+          });
+          qDiv.innerHTML = `
+            <div class="quiz-qtext">${item.question}</div>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-feedback"></div>
+          `;
+          mcqContainer.appendChild(qDiv);
+          const optDivs = qDiv.querySelectorAll('.quiz-opt');
+          optDivs.forEach(optDiv => {
+            optDiv.addEventListener('click', () => {
+              if (qDiv.classList.contains('answered')) return;
+              const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+              const isCorrect = (selectedIdx === item.correct);
+              qDiv.classList.add('answered');
+              const allOpts = qDiv.querySelectorAll('.quiz-opt');
+              allOpts.forEach(o => o.classList.add('disabled'));
+              allOpts.forEach((o, idx2) => {
+                if (idx2 === item.correct) o.classList.add('correct-highlight');
+                if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+              });
+              const feedbackDiv = qDiv.querySelector('.quiz-feedback');
+              if (isCorrect) feedbackDiv.innerHTML = '✓ Correct! Exact recall.';
+              else feedbackDiv.innerHTML = `✗ Incorrect. Correct answer: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+            });
+          });
+        });
+      } else {
+        mcqContainer.innerHTML = '<div style="padding: 0.5rem 0; font-size:0.85rem; color:#b68b54;">⚡ No practice questions for this section</div>';
+      }
+    });
+    renderFinalMixed();
+    document.getElementById('progress-stats').innerHTML = `${reviewerData.sections.length} sections · ${totalMcqCount} section questions + ${reviewerData.finalMixed.length} final review`;
+  }
+
+  function renderFinalMixed() {
+    const container = document.getElementById('final-mcq-list');
+    container.innerHTML = '';
+    reviewerData.finalMixed.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-question';
+      qDiv.setAttribute('data-final-idx', idx);
+      let optionsHtml = '';
+      item.options.forEach((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+      });
+      qDiv.innerHTML = `<div class="quiz-qtext">🔁 ${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+      container.appendChild(qDiv);
+      const optDivs = qDiv.querySelectorAll('.quiz-opt');
+      optDivs.forEach(optDiv => {
+        optDiv.addEventListener('click', () => {
+          if (qDiv.classList.contains('answered')) return;
+          const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+          const isCorrect = (selectedIdx === item.correct);
+          qDiv.classList.add('answered');
+          const allOpts = qDiv.querySelectorAll('.quiz-opt');
+          allOpts.forEach(o => o.classList.add('disabled'));
+          allOpts.forEach((o, idx2) => {
+            if (idx2 === item.correct) o.classList.add('correct-highlight');
+            if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+          });
+          const fb = qDiv.querySelector('.quiz-feedback');
+          if (isCorrect) fb.innerHTML = '✓ Correct! Well done.';
+          else fb.innerHTML = `✗ Incorrect. Correct: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+        });
+      });
+    });
+  }
+
+  document.getElementById('reset-final-btn').addEventListener('click', () => renderFinalMixed());
+  buildReviewer();
+</script>
+</body>
+</html>
