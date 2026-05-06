@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Modeling & Simulation | Pre-Finals Reviewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #121212;
+      color: #e5e1d8;
+      padding: 1.5rem;
+    }
+
+    .reviewer-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .reviewer-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .reviewer-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #8a6bc4, #b87ad9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .reviewer-header p {
+      color: #b8aa97;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar {
+      background: #1e1b16;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #352d22;
+    }
+
+    .stats-badge {
+      background: #2d241b;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      color: #b87ad9;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .section-card {
+      background: #1C1A17;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      border: 1px solid #2f2a23;
+      transition: box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      background: #211e1a;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid #3b3227;
+    }
+
+    .section-title h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #cba5f0;
+      letter-spacing: -0.2px;
+    }
+
+    .summary-block {
+      padding: 1.25rem 1.5rem;
+      background: #1f1b17;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #b87ad9;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e0d6ca;
+    }
+
+    .bullet-summary {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style-type: none;
+    }
+
+    .bullet-summary li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #e0d6ca;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-summary li::before {
+      content: "•";
+      color: #b87ad9;
+      font-weight: bold;
+      font-size: 1.1rem;
+      position: absolute;
+      left: 0;
+      top: -0.05rem;
+    }
+
+    .formula-block {
+      background: #12100e;
+      border-left: 4px solid #b87ad9;
+      padding: 0.75rem 1rem;
+      margin: 0.75rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      border-radius: 12px;
+      color: #eaccfe;
+    }
+
+    .flashcard-section {
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .flashcard-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #b87ad9;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flashcard-item {
+      background: #26211c;
+      border-radius: 20px;
+      border: 1px solid #3f352b;
+      overflow: hidden;
+      transition: all 0.1s;
+    }
+
+    .flashcard-question {
+      padding: 0.9rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #2a241e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #f2e3d4;
+    }
+
+    .flashcard-icon {
+      font-size: 1.2rem;
+      color: #b87ad9;
+      transition: transform 0.2s;
+    }
+
+    .flashcard-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out, padding 0.2s;
+      background: #211d18;
+      border-top: 1px solid transparent;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #d9cdbe;
+    }
+
+    .flashcard-item.open .flashcard-answer {
+      max-height: 400px;
+      padding: 0.9rem 1.2rem 1rem;
+      border-top-color: #4c3e2e;
+    }
+
+    .flashcard-item.open .flashcard-icon {
+      transform: rotate(180deg);
+    }
+
+    .mcq-section {
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+
+    .mcq-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #b87ad9;
+      margin: 0.75rem 0 0.75rem 0;
+    }
+
+    .quiz-question {
+      background: #26211c;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #3f352b;
+    }
+
+    .quiz-qtext {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      color: #f3e5d7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 40px;
+      border: 1px solid #4e4032;
+      background: #1f1b17;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.1s;
+      color: #ddd0c0;
+    }
+
+    .quiz-opt:hover {
+      background: #352d24;
+      border-color: #b87ad9;
+    }
+
+    .quiz-opt.disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .quiz-opt.correct-highlight {
+      background: #2b4535;
+      border-color: #7eb15e;
+      color: #e0f0d4;
+    }
+
+    .quiz-opt.wrong-highlight {
+      background: #542e2b;
+      border-color: #cf7a6b;
+      color: #ffe0db;
+    }
+
+    .quiz-feedback {
+      font-size: 0.75rem;
+      margin-top: 8px;
+      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    .final-review {
+      background: #1b1814;
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #3b3227;
+    }
+
+    .final-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #cba5f0;
+    }
+
+    .final-sub {
+      font-size: 0.8rem;
+      color: #bb9d73;
+      margin-bottom: 1rem;
+    }
+
+    .reset-btn {
+      background: #2f2922;
+      border: 1px solid #5f4c38;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #efcfaa;
+    }
+
+    .reset-btn:hover {
+      background: #42392e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #8b7a64;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .section-title h2 { font-size: 1.2rem; }
+      .formula-block { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="reviewer-container">
+  <div class="reviewer-header">
+    <h1 id="page-title">📊 Modeling & Simulation | Pre-Finals</h1>
+    <p>Output Analysis · Point/Interval Estimation · Terminating / Non-Terminating Simulation — Verbatim definitions & formulas</p>
+  </div>
+  <div class="stats-bar">
+    <span>⚙️ Dark mode · Output analysis mastery</span>
+    <span class="stats-badge" id="progress-stats">0 sections · 0 questions</span>
+  </div>
+  <div id="sections-container"></div>
+  <div class="final-review">
+    <div class="final-title">🧠 Final Check</div>
+    <div class="final-sub">Mixed multiple choice — output analysis, estimators, confidence intervals, simulation types</div>
+    <div id="final-mcq-list"></div>
+    <button class="reset-btn" id="reset-final-btn">⟳ Reset final questions</button>
+  </div>
+  <footer>📖 Click flashcards to reveal exact definitions · Select options to check understanding · Formulas preserved verbatim</footer>
+</div>
+
+<script>
+  const reviewerData = {
+    title: "Modeling and Simulation Pre Finals",
+    sections: [
+      {
+        name: "Output Analysis Fundamentals",
+        summaryType: "paragraph",
+        summaryContent: "Output Analysis is the analysis of data generated by a simulation run to predict or compare the performance of two (2) or more system designs. In stochastic simulations - a simulation of a system that has variables that can change randomly with individual probability - multiple runs are always necessary. Output analysis is performed since the output data from a simulation exhibits random variability when random or pseudorandom generators are in use. Output analysis can determine the estimate of the mean and variance of random variables or the number of observations required to achieve a desired estimate precision. The output data of simulation models are used to help evaluate performance measures - reflect the characteristics of the stochastic process being modeled. The basic output data from a simulation run is called the trace. The most common measures used to represent the results of simulation runs are: The mean (average), the standard deviation (summarize variability), and the frequency plot (histogram) representing the distribution of output data.",
+        flashcards: [
+          { front: "What is Output Analysis?", back: "\"Output Analysis is the analysis of data generated by a simulation run to predict or compare the performance of two (2) or more system designs.\"" },
+          { front: "What is a stochastic simulation?", back: "\"A simulation of a system that has variables that can change randomly with individual probability.\"" },
+          { front: "What is the basic output data from a simulation run called?", back: "\"The basic output data from a simulation run is called the trace.\"" }
+        ],
+        mcq: [
+          { question: "Output analysis is performed because output data from a simulation exhibits:", options: ["deterministic patterns", "random variability when random generators are in use", "no variability", "constant values"], correct: 1 },
+          { question: "Which of the following is NOT one of the most common measures used to represent simulation results according to Garrido (2009)?", options: ["Mean", "Standard deviation", "Frequency plot (histogram)", "Median absolute deviation"], correct: 3 }
+        ]
+      },
+      {
+        name: "Point Estimation (Discrete & Continuous)",
+        summaryType: "bullet",
+        summaryContent: [
+          "📐 Point estimators: functions used to find an approximate value of a population parameter from random samples; produces a single value.",
+          "Characteristics of point estimators:",
+          "   • Bias: pertains to the difference between the expected value of the estimator and the value of the parameter being estimated. If the estimated value and the value of the parameter being estimated are equal, then the estimator is considered as unbiased.",
+          "   • Consistency: states how close is the point estimator to the value of the parameter as it increases in size. The point estimator requires a large sample size for it to be more consistent and accurate.",
+          "   • Efficiency: depends on the distribution of the population. The most efficient point estimator is the one with the smallest variance of all the unbiased and consistent estimators.",
+          "",
+          "Point estimation for discrete-time data: [Y₁,Y₂,...,Yₙ] with ordinary mean θ",
+          "Formula: θ̂ = (1/n) Σᵢ₌₁ⁿ Yᵢ",
+          "Unbiased if E(θ̂) = θ; biased if E(θ̂) ≠ θ",
+          "",
+          "Point estimation for continuous-time data: {Y(t), 0 ≤ t ≤ T_E} with time weighted mean φ",
+          "Formula: φ̂ = (1/T_E) ∫₀ᵀᴱ Y(t) dt",
+          "The point estimator is generally biased. An unbiased or low-bias estimator is still desired."
+        ],
+        flashcards: [
+          { front: "What is a point estimator?", back: "\"Point estimators are functions that are used to find an approximate value of a population parameter from random samples in the population. It produces a single value.\"" },
+          { front: "Define bias in the context of point estimators.", back: "\"Bias - This pertains to the difference between the expected value of the estimator and the value of the parameter being estimated. If the estimated value and the value of the parameter being estimated are equal, then the estimator is considered as unbiased.\"" },
+          { front: "What does consistency mean for a point estimator?", back: "\"Consistency - This states how close is the point estimator to the value of the parameter as it increases in size. The point estimator requires a large sample size for it to be more consistent and accurate.\"" }
+        ],
+        mcq: [
+          { question: "The most efficient point estimator is the one with:", options: ["largest bias", "smallest variance of all unbiased and consistent estimators", "largest variance", "lowest consistency"], correct: 1 },
+          { question: "For continuous-time data, the point estimator is generally:", options: ["unbiased", "biased", "always consistent", "always efficient"], correct: 1 },
+          { question: "A point estimator is considered unbiased when:", options: ["E(θ̂) ≠ θ", "E(θ̂) = θ", "variance is maximum", "sample size is small"], correct: 1 }
+        ]
+      },
+      {
+        name: "Interval Estimation & Central Limit Theorem",
+        summaryType: "bullet",
+        summaryContent: [
+          "📏 Interval Estimation: the desired parameter to be estimated lies between two values, l and u, that define the interval with a given probability. The interval [l, u] is called the confidence interval.",
+          "Confidence interval: statistical tool mainly used in output analysis. It displays the probability that a parameter will fall between a pair of values around the mean. It is an interval estimate for a parameter that specifies the level of confidence that provides a way of quantifying imprecision.",
+          "Central Limit Theorem (CLT): as the number of samples (n ≥ 30) increases, the distribution of the mean will be approximately normal.",
+          "Applying CLT: each single run of a stochastic simulation model can be considered as a single sample; each independent model replication produces another sample point.",
+          "",
+          "Confidence interval formula: Ȳ·· ± t_{α/2, R-1} × (S / √R)",
+          "Prediction interval: a measure of risk or uncertainty; range likely to contain the value of a single new observation. Wider than confidence interval.",
+          "Prediction interval formula: Y·· ± t_{α/2, R-1} × S √(1 + 1/R)"
+        ],
+        flashcards: [
+          { front: "What is a confidence interval?", back: "\"Confidence interval is the statistical tool mainly used in output analysis. It displays the probability that a parameter will fall between a pair of values around the mean (Hayes, 2021).\"" },
+          { front: "What does the Central Limit Theorem (CLT) state?", back: "\"The Central Limit Theorem (CLT) states that as the number of samples (n ≥ 30) increases, the distribution of the mean will be approximately normal.\"" },
+          { front: "Why is a prediction interval wider than a confidence interval?", back: "\"The interval in this estimation method is wider than confidence interval due to the uncertainty involved in predicting a single response.\"" }
+        ],
+        mcq: [
+          { question: "According to CLT, the distribution of the mean will be approximately normal when the number of samples is:", options: ["n ≥ 10", "n ≥ 30", "n ≥ 100", "n ≥ 5"], correct: 1 },
+          { question: "Prediction intervals predict the spread for:", options: ["the mean", "individual observations rather than the mean", "variance only", "population parameter"], correct: 1 }
+        ]
+      },
+      {
+        name: "Terminating Simulation",
+        summaryType: "bullet",
+        summaryContent: [
+          "⏱️ Terminating simulation: carried out to study the behavior of a system over a particular time interval. The simulation starts and ends at a defined state or time.",
+          "Majority of service systems are modeled as terminating systems.",
+          "Analysis involves multiple runs using different seeds for random/pseudorandom number generations.",
+          "Examples: car manufacturer contract for 120 cars within 18 months; inventory decision for next 120 months.",
+          "",
+          "Statistical formulas for terminating simulations:",
+          "• Unbiased estimator for population mean (μ): Ȳ(n) = (∑ᵢ₌₁ⁿ Yᵢ) / n",
+          "• Sample variance: S²(n) = ∑ᵢ₌₁ⁿ [Yᵢ - Ȳ(n)]² / (n-1)",
+          "• Confidence interval for μ: Ȳ(n) ± t_{n-1, 1-α/2} × S(n)/√n"
+        ],
+        flashcards: [
+          { front: "What is a terminating simulation?", back: "\"A terminating simulation is carried out to study the behavior of a system over a particular time interval. The simulation starts and ends at a defined state or time.\"" },
+          { front: "Give an example of a terminating simulation from the handout.", back: "\"A car manufacturer receives a contract to produce 120 cars, which must be delivered within 18 months. The company would like to simulate various manufacturing configurations to see which can meet the delivery request at the least cost.\"" },
+          { front: "What is the unbiased estimator formula for population mean in terminating simulations?", back: "Ȳ(n) = (∑ᵢ₌₁ⁿ Yᵢ) / n" }
+        ],
+        mcq: [
+          { question: "In terminating simulation, the analysis involves multiple runs using different seeds for:", options: ["deterministic output", "random or pseudorandom number generations", "fixed sequences", "constant seeds"], correct: 1 },
+          { question: "The confidence interval for population mean in terminating simulation uses the t-multiplier with degrees of freedom:", options: ["n", "n-1", "n+1", "2n"], correct: 1 }
+        ]
+      },
+      {
+        name: "Non-Terminating Simulation",
+        summaryType: "bullet",
+        summaryContent: [
+          "🔄 Non-terminating simulation: carried out to study the steady-state and/or long-term average behavior of a system.",
+          "The long-term average behavior is analyzed by calculating the adequate length of the simulation period.",
+          "Runs begin with a warm-up state (transient state) — the output process for the initial condition at a discrete time, and gradually move to a steady state — shows approximately the same distribution of random variables from a specific point.",
+          "Examples: Telecommunications systems, Assembly lines that often halt operations, Emergency rooms in hospitals.",
+          "",
+          "Statistical analysis methods for non-terminating simulations:",
+          "• Welch Method",
+          "• Replication-Deletion Approach",
+          "• Batch Mean Method"
+        ],
+        flashcards: [
+          { front: "What is a non-terminating simulation?", back: "\"A non-terminating simulation is carried out to study the steady-state and/or long-term average behavior of a system.\"" },
+          { front: "Define transient state vs steady state in non-terminating simulation.", back: "\"Warm-up state, also known as transient state - the output process for the initial condition at a discrete time, and gradually moves to a steady state - shows approximately the same distribution of random variables from a specific point (Garrido, 2009).\"" },
+          { front: "Name three statistical analysis methods for non-terminating simulations.", back: "Welch Method, Replication-Deletion Approach, Batch Mean Method." }
+        ],
+        mcq: [
+          { question: "Which of the following is an example of a non-terminating simulation system?", options: ["Car manufacturing contract for 120 cars", "Emergency rooms in hospitals", "Inventory for next 120 months", "Single product seasonal sale"], correct: 1 },
+          { question: "The phase where the simulation output process depends on initial conditions is called:", options: ["Steady state", "Transient state (warm-up)", "Terminal phase", "Confidence phase"], correct: 1 }
+        ]
+      },
+      {
+        name: "Trace, Performance Measures & Key Definitions",
+        summaryType: "bullet",
+        summaryContent: [
+          "📈 Trace: the basic output data from a simulation run.",
+          "Performance measures: reflect the characteristics of the stochastic process being modeled.",
+          "In output simulation for simulation models, two methods to statistically analyze collected simulation output: point estimation and interval estimation. In most cases, both methods are needed for meaningful data interpretation.",
+          "The mean and standard deviation can be computed by accumulating values of the random variable while the simulation run is carried out.",
+          "Notes: Confidence interval goal: form an interval with endpoints determined by samples that will contain the target parameter with pre-specified (high) probability called the confidence level."
+        ],
+        flashcards: [
+          { front: "What is the trace in simulation output?", back: "\"The basic output data from a simulation run is called the trace.\"" },
+          { front: "What are the two methods to statistically analyze simulation output?", back: "Point estimation and interval estimation." },
+          { front: "What is the goal of a confidence interval?", back: "\"Its goal is to form an interval with endpoints determined by the samples, that will contain or 'cover' the target parameter with pre-specified (high) probability called the confidence level.\"" }
+        ],
+        mcq: [
+          { question: "Performance measures in simulation reflect the characteristics of:", options: ["the random number generator", "the stochastic process being modeled", "the programmer's skill", "the operating system"], correct: 1 },
+          { question: "Both point estimation and interval estimation are needed for:", options: ["meaningful data interpretation", "code compilation", "hardware testing", "user interface design"], correct: 0 }
+        ]
+      }
+    ],
+    finalMixed: [
+      { question: "Which measure summarizes the variability of output data?", options: ["Mean", "Standard deviation", "Frequency plot", "Trace"], correct: 1 },
+      { question: "In point estimation, the most efficient estimator is the one with:", options: ["Largest variance", "Smallest variance among unbiased/consistent estimators", "Highest bias", "Lowest consistency"], correct: 1 },
+      { question: "What does the Central Limit Theorem require for approximate normality of the mean?", options: ["n ≤ 10", "n ≥ 30", "n = 5", "Any n"], correct: 1 },
+      { question: "Which type of simulation is used to study steady-state long-term behavior?", options: ["Terminating simulation", "Non-terminating simulation", "Trace simulation", "Discrete simulation"], correct: 1 },
+      { question: "The Welch Method, Replication-Deletion Approach, and Batch Mean Method are used for:", options: ["Terminating simulations", "Non-terminating simulations", "Point estimation only", "Discrete-time data only"], correct: 1 },
+      { question: "A prediction interval is wider than a confidence interval because:", options: ["It predicts the mean", "It involves uncertainty in predicting a single response", "It uses smaller sample size", "It has lower confidence level"], correct: 1 }
+    ]
+  };
+
+  function renderSummary(summaryType, content) {
+    if (summaryType === "bullet") {
+      if (!Array.isArray(content)) return `<div class="summary-text">⚠️ error</div>`;
+      let itemsHtml = '<ul class="bullet-summary">';
+      content.forEach(item => {
+        if (item.trim() === "") itemsHtml += '<li style="list-style: none; margin-bottom: 0.25rem;"></li>';
+        else itemsHtml += `<li>${item}</li>`;
+      });
+      itemsHtml += '</ul>';
+      return itemsHtml;
+    } else {
+      return `<div class="summary-text">${content}</div>`;
+    }
+  }
+
+  function buildReviewer() {
+    document.getElementById('page-title').innerHTML = `📊 ${reviewerData.title} | Dark Mode`;
+    const container = document.getElementById('sections-container');
+    container.innerHTML = '';
+    let totalMcqCount = 0;
+    reviewerData.sections.forEach((section, idx) => {
+      if (section.mcq) totalMcqCount += section.mcq.length;
+      const sectionDiv = document.createElement('div');
+      sectionDiv.className = 'section-card';
+      const summaryHtml = renderSummary(section.summaryType, section.summaryContent);
+      sectionDiv.innerHTML = `
+        <div class="section-title"><h2>📌 ${section.name}</h2></div>
+        <div class="summary-block">
+          <div class="summary-label">📖 SUMMARY · VERBATIM FROM HANDOUT</div>
+          ${summaryHtml}
+        </div>
+        <div class="flashcard-section">
+          <div class="flashcard-title">🃏 FLASHCARDS · exact definitions</div>
+          <div class="flashcard-grid" id="flashcards-${idx}"></div>
+        </div>
+        <div class="mcq-section">
+          <div class="mcq-title">✅ PRACTICE QUESTIONS</div>
+          <div id="mcq-list-${idx}"></div>
+        </div>
+      `;
+      container.appendChild(sectionDiv);
+      
+      const flashcardContainer = document.getElementById(`flashcards-${idx}`);
+      if (section.flashcards && section.flashcards.length) {
+        section.flashcards.forEach((card) => {
+          const cardDiv = document.createElement('div');
+          cardDiv.className = 'flashcard-item';
+          cardDiv.innerHTML = `
+            <div class="flashcard-question">
+              <span>❓ ${card.front}</span>
+              <span class="flashcard-icon">▼</span>
+            </div>
+            <div class="flashcard-answer">${card.back}</div>
+          `;
+          const qDiv = cardDiv.querySelector('.flashcard-question');
+          qDiv.addEventListener('click', () => cardDiv.classList.toggle('open'));
+          flashcardContainer.appendChild(cardDiv);
+        });
+      } else {
+        flashcardContainer.innerHTML = '<div style="padding:0.5rem 0; color:#b87ad9;">✨ No flashcards</div>';
+      }
+      
+      const mcqContainer = document.getElementById(`mcq-list-${idx}`);
+      if (section.mcq && section.mcq.length) {
+        section.mcq.forEach((item, qIdx) => {
+          const qDiv = document.createElement('div');
+          qDiv.className = 'quiz-question';
+          let optionsHtml = '';
+          item.options.forEach((opt, optIdx) => {
+            const letter = String.fromCharCode(65 + optIdx);
+            optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+          });
+          qDiv.innerHTML = `<div class="quiz-qtext">${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+          mcqContainer.appendChild(qDiv);
+          const optDivs = qDiv.querySelectorAll('.quiz-opt');
+          optDivs.forEach(optDiv => {
+            optDiv.addEventListener('click', () => {
+              if (qDiv.classList.contains('answered')) return;
+              const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+              const isCorrect = (selectedIdx === item.correct);
+              qDiv.classList.add('answered');
+              const allOpts = qDiv.querySelectorAll('.quiz-opt');
+              allOpts.forEach(o => o.classList.add('disabled'));
+              allOpts.forEach((o, idx2) => {
+                if (idx2 === item.correct) o.classList.add('correct-highlight');
+                if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+              });
+              const fb = qDiv.querySelector('.quiz-feedback');
+              fb.innerHTML = isCorrect ? '✓ Correct! Exact recall.' : `✗ Incorrect. Correct answer: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+            });
+          });
+        });
+      } else {
+        mcqContainer.innerHTML = '<div style="padding:0.5rem 0; color:#b87ad9;">⚡ No practice questions</div>';
+      }
+    });
+    renderFinalMixed();
+    document.getElementById('progress-stats').innerHTML = `${reviewerData.sections.length} sections · ${totalMcqCount} section questions + ${reviewerData.finalMixed.length} final review`;
+  }
+
+  function renderFinalMixed() {
+    const container = document.getElementById('final-mcq-list');
+    container.innerHTML = '';
+    reviewerData.finalMixed.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-question';
+      let optionsHtml = '';
+      item.options.forEach((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+      });
+      qDiv.innerHTML = `<div class="quiz-qtext">🔁 ${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+      container.appendChild(qDiv);
+      const optDivs = qDiv.querySelectorAll('.quiz-opt');
+      optDivs.forEach(optDiv => {
+        optDiv.addEventListener('click', () => {
+          if (qDiv.classList.contains('answered')) return;
+          const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+          const isCorrect = (selectedIdx === item.correct);
+          qDiv.classList.add('answered');
+          const allOpts = qDiv.querySelectorAll('.quiz-opt');
+          allOpts.forEach(o => o.classList.add('disabled'));
+          allOpts.forEach((o, idx2) => {
+            if (idx2 === item.correct) o.classList.add('correct-highlight');
+            if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+          });
+          const fb = qDiv.querySelector('.quiz-feedback');
+          fb.innerHTML = isCorrect ? '✓ Correct! Well done.' : `✗ Incorrect. Correct: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+        });
+      });
+    });
+  }
+
+  document.getElementById('reset-final-btn').addEventListener('click', () => renderFinalMixed());
+  buildReviewer();
+</script>
+</body>
+</html>
