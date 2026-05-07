@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Advanced Mobile Programming | Power Apps & Automate</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #121212;
+      color: #e5e1d8;
+      padding: 1.5rem;
+    }
+
+    .reviewer-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .reviewer-header {
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .reviewer-header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #42a5f5, #7e57c2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .reviewer-header p {
+      color: #b8aa97;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar {
+      background: #1e1b16;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid #352d22;
+    }
+
+    .stats-badge {
+      background: #2d241b;
+      padding: 0.25rem 0.75rem;
+      border-radius: 40px;
+      color: #7e57c2;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .section-card {
+      background: #1C1A17;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      border: 1px solid #2f2a23;
+      transition: box-shadow 0.2s;
+    }
+
+    .section-card:hover {
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      background: #211e1a;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid #3b3227;
+    }
+
+    .section-title h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #90caf9;
+      letter-spacing: -0.2px;
+    }
+
+    .summary-block {
+      padding: 1.25rem 1.5rem;
+      background: #1f1b17;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .summary-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #7e57c2;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #e0d6ca;
+    }
+
+    .bullet-summary {
+      margin: 0;
+      padding-left: 1.25rem;
+      list-style-type: none;
+    }
+
+    .bullet-summary li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #e0d6ca;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-summary li::before {
+      content: "•";
+      color: #7e57c2;
+      font-weight: bold;
+      font-size: 1.1rem;
+      position: absolute;
+      left: 0;
+      top: -0.05rem;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+    .property-item {
+      background: #12100e;
+      border-radius: 12px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      border-left: 3px solid #7e57c2;
+    }
+
+    .table-block {
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #12100e;
+      border-radius: 16px;
+      font-size: 0.8rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.5rem;
+      border: 1px solid #3b3227;
+      text-align: left;
+    }
+    .data-table th {
+      background: #2a241e;
+      color: #90caf9;
+    }
+
+    .flashcard-section {
+      padding: 0.75rem 1.5rem 1.25rem;
+      border-bottom: 1px solid #2e2821;
+    }
+
+    .flashcard-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7e57c2;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flashcard-item {
+      background: #26211c;
+      border-radius: 20px;
+      border: 1px solid #3f352b;
+      overflow: hidden;
+    }
+
+    .flashcard-question {
+      padding: 0.9rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #2a241e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #f2e3d4;
+    }
+
+    .flashcard-icon {
+      font-size: 1.2rem;
+      color: #7e57c2;
+      transition: transform 0.2s;
+    }
+
+    .flashcard-answer {
+      padding: 0 1.2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out, padding 0.2s;
+      background: #211d18;
+      border-top: 1px solid transparent;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #d9cdbe;
+    }
+
+    .flashcard-item.open .flashcard-answer {
+      max-height: 300px;
+      padding: 0.9rem 1.2rem 1rem;
+      border-top-color: #4c3e2e;
+    }
+
+    .flashcard-item.open .flashcard-icon {
+      transform: rotate(180deg);
+    }
+
+    .mcq-section {
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+
+    .mcq-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7e57c2;
+      margin: 0.75rem 0 0.75rem 0;
+    }
+
+    .quiz-question {
+      background: #26211c;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #3f352b;
+    }
+
+    .quiz-qtext {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      color: #f3e5d7;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: 40px;
+      border: 1px solid #4e4032;
+      background: #1f1b17;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.1s;
+      color: #ddd0c0;
+    }
+
+    .quiz-opt:hover {
+      background: #352d24;
+      border-color: #7e57c2;
+    }
+
+    .quiz-opt.disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .quiz-opt.correct-highlight {
+      background: #2b4535;
+      border-color: #7eb15e;
+      color: #e0f0d4;
+    }
+
+    .quiz-opt.wrong-highlight {
+      background: #542e2b;
+      border-color: #cf7a6b;
+      color: #ffe0db;
+    }
+
+    .quiz-feedback {
+      font-size: 0.75rem;
+      margin-top: 8px;
+      padding-left: 12px;
+      font-weight: 500;
+    }
+
+    .final-review {
+      background: #1b1814;
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      border: 1px solid #3b3227;
+    }
+
+    .final-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #90caf9;
+    }
+
+    .final-sub {
+      font-size: 0.8rem;
+      color: #bb9d73;
+      margin-bottom: 1rem;
+    }
+
+    .reset-btn {
+      background: #2f2922;
+      border: 1px solid #5f4c38;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      color: #efcfaa;
+    }
+
+    .reset-btn:hover {
+      background: #42392e;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #8b7a64;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .section-title h2 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="reviewer-container">
+  <div class="reviewer-header">
+    <h1 id="page-title">📱 Advanced Mobile Programming | Power Platform</h1>
+    <p>Power Apps · Components · Containers · Responsive Design · Power Automate — Verbatim definitions</p>
+  </div>
+  <div class="stats-bar">
+    <span>⚙️ Dark mode · Canvas App & Automation Mastery</span>
+    <span class="stats-badge" id="progress-stats">0 sections · 0 questions</span>
+  </div>
+  <div id="sections-container"></div>
+  <div class="final-review">
+    <div class="final-title">🧠 Final Check</div>
+    <div class="final-sub">Mixed multiple choice — components, containers, responsive design, Power Automate</div>
+    <div id="final-mcq-list"></div>
+    <button class="reset-btn" id="reset-final-btn">⟳ Reset final questions</button>
+  </div>
+  <footer>📖 Click flashcards to reveal exact definitions · Select options to check understanding</footer>
+</div>
+
+<script>
+  const reviewerData = {
+    title: "Advanced Mobile Programming - Power Apps & Automate",
+    sections: [
+      {
+        name: "Components & Component Library",
+        summaryType: "bullet",
+        summaryContent: [
+          "🧩 Components: \"reusable building blocks for canvas apps. You can define a set of controls to reuse inside an app. You could import a component into other apps as well. They behave in a master-instance manner, meaning that any updates you make to the original ('master-instance') will apply to other copies in the same app.\"",
+          "",
+          "📚 Component Library importance (three reasons):",
+          "   • Available to Use in Other Apps: Any component in a component library can be used in other apps, whereas a component stored inside an app cannot.",
+          "   • Ease of Updating Across Many Apps: When changes are made to a component inside a component library, the developer can open any app where it is being used — a prompt will appear to ask whether it should be updated.",
+          "   • Share with Others: By saving components in a component library, they will be easier for others to find.",
+          "",
+          "➕ To create a new component library: go to Apps section of Power Apps Studio → choose Component Libraries → select the create component library button."
+        ],
+        flashcards: [
+          { front: "What are components in Power Apps?", back: "\"Components are reusable building blocks for canvas apps. You can define a set of controls to reuse inside an app. They behave in a master-instance manner.\"" },
+          { front: "What are the three reasons to use a component library?", back: "1. Available to use in other apps; 2. Ease of updating across many apps; 3. Share with others." }
+        ],
+        mcq: [
+          { question: "In Power Apps, components behave in a:", options: ["one-time use manner", "master-instance manner", "independent copy manner", "read-only manner"], correct: 1 },
+          { question: "A component stored inside a component library can be:", options: ["used only in one app", "used in other apps", "never updated", "exported only as PDF"], correct: 1 }
+        ]
+      },
+      {
+        name: "Container Types & Properties",
+        summaryType: "bullet",
+        summaryContent: [
+          "📦 Container: \"can hold a set of controls and has its own properties. You can start by inserting a blank container.\"",
+          "Significance: \"Containers make it easier to design the layout of an app. When a control is placed inside of a container, it becomes automatically positioned. It removes the error-prone positioning of drag-and-drop.\"",
+          "",
+          "Container Types:",
+          "   • Container - allows controls to be positioned on top of one another.",
+          "   • Vertical Container - stacks the controls up and down.",
+          "   • Horizontal Container - positions the controls side-by-side from left-to-right.",
+          "",
+          "Common Properties: BorderStyle, BorderColor, BorderThickness, Fill, Height, Width, Visible, PaddingBottom/Left/Right/Top, X, Y."
+        ],
+        flashcards: [
+          { front: "What is the significance of using containers in Canvas App?", back: "\"Containers make it easier to design the layout of an app. When a control is placed inside of a container, it becomes automatically positioned. It removes the error-prone positioning of drag-and-drop and the tedious nature of manually writing X & Y position properties for individual controls.\"" },
+          { front: "What are the three container types?", back: "Container (allows overlapping), Vertical Container (stacks up/down), Horizontal Container (positions side-by-side left-to-right)." }
+        ],
+        mcq: [
+          { question: "Which container type stacks controls up and down?", options: ["Container", "Vertical Container", "Horizontal Container", "Flex Container"], correct: 1 },
+          { question: "Which property specifies the background color of a container?", options: ["BorderColor", "Fill", "Color", "Background"], correct: 1 }
+        ]
+      },
+      {
+        name: "Vertical & Horizontal Container Properties (Direction, Justify, Align, Gap, Overflow, Wrap)",
+        summaryType: "bullet",
+        summaryContent: [
+          "🔄 Direction property: determines orientation of items inside a container. Vertical container defaults to vertical; horizontal container defaults to horizontal.",
+          "🎯 Justify property: sets position of controls inside container along the primary axis. For horizontal container, primary axis is left-to-right. Options: left, center, right, space between.",
+          "📐 Align property: sets position along the secondary axis. For horizontal container, secondary axis is up-and-down. Options: start, center, end, stretch.",
+          "📏 Gap property: determines the distance between controls. When gap = 0, controls have no space between them.",
+          "📜 Overflow property: defines what happens when contents exceed container size. Options: Hide (does not show content beyond limits) and Scroll (allows browsing with scrollbar).",
+          "🌊 Wrap property: positions controls on the next line when container is smaller than its contents. Useful for responsive apps on various device sizes."
+        ],
+        flashcards: [
+          { front: "What does the Justify property do in a horizontal container?", back: "\"Justify property - sets the position of controls inside a container along the primary axis. For a horizontal container, the primary axis is left-to-right. There are four options: left, center, right, and space between.\"" },
+          { front: "What are the two options for Overflow property?", back: "Hide and Scroll. Hide does not show any content beyond the limits of the container. Scroll allows the user to browse past the limits using a scrollbar." },
+          { front: "When is the Wrap property useful?", back: "\"It is useful when used with responsive apps that must be displayed on devices of various sizes.\"" }
+        ],
+        mcq: [
+          { question: "Which property defines what happens when container contents exceed its size?", options: ["Justify", "Align", "Overflow", "Gap"], correct: 2 },
+          { question: "The 'space between' option is associated with which property?", options: ["Align", "Justify", "Wrap", "Direction"], correct: 1 }
+        ]
+      },
+      {
+        name: "Responsive Design in Canvas Apps",
+        summaryType: "bullet",
+        summaryContent: [
+          "📱 Responsive design: \"a dynamic or fluid design that can adapt to any screen size of the device the end user is using.\"",
+          "To activate responsiveness: turn off the app's Scale to fit setting (on by default). When you turn this setting off, you also turn off Lock aspect ratio.",
+          "",
+          "Screen Width/Height formulas (default):",
+          "   Width = Max(App.Width, App.DesignWidth)",
+          "   Height = Max(App.Height, App.DesignHeight)",
+          "",
+          "DesignWidth and DesignHeight come from dimensions specified in Display pane of Settings. For phone layout portrait: DesignWidth = 640, DesignHeight = 1136.",
+          "",
+          "Container control to fill entire screen: X=0, Y=0, Width=Parent.Width, Height=Parent.Height"
+        ],
+        flashcards: [
+          { front: "What is responsive design in Canvas Apps?", back: "\"Responsive design means a dynamic or fluid design that can adapt to any screen size of the device the end user is using.\"" },
+          { front: "How do you activate responsiveness in a Canvas App?", back: "\"You activate responsiveness by turning off the app's Scale to fit setting, which is on by default. When you turn this setting off, you also turn off Lock aspect ratio.\"" },
+          { front: "What are the default formulas for a screen's Width and Height properties?", back: "Width = Max(App.Width, App.DesignWidth); Height = Max(App.Height, App.DesignHeight)" }
+        ],
+        mcq: [
+          { question: "DesignWidth and DesignHeight are specified in:", options: ["App Settings > Display pane", "Component Library", "Power Automate", "Flow Designer"], correct: 0 },
+          { question: "For a phone layout in portrait orientation, DesignWidth is:", options: ["640", "1136", "1024", "768"], correct: 0 }
+        ]
+      },
+      {
+        name: "Power Automate Fundamentals",
+        summaryType: "bullet",
+        summaryContent: [
+          "⚡ Microsoft Power Automate: \"a tool for automating processes and tasks by connecting different applications and platforms. Users can connect Microsoft Office 365 applications to each other or to a large library of other applications, both in the cloud and on-premises environments.\"",
+          "",
+          "Key concepts:",
+          "   • Workflow (flow): defining an action that triggers an event.",
+          "   • Flow templates: pre-built automation provided by Microsoft covering most popular uses.",
+          "   • Connectors: allow users to integrate and connect directly to apps within Microsoft Office 365 suite and across the web.",
+          "",
+          "Every flow has two main parts: a trigger, and one or more actions.",
+          "   • Trigger: the starting action for the flow (e.g., new email arriving).",
+          "   • Actions: what you want to happen when a trigger is invoked (e.g., create file, send email)."
+        ],
+        flashcards: [
+          { front: "What is Microsoft Power Automate?", back: "\"Microsoft Power Automate is a tool for automating processes and tasks by connecting different applications and platforms. Users can connect Microsoft Office 365 applications to each other or to a large library of other applications, both in the cloud and on-premises environments.\"" },
+          { front: "What are the two main parts of every flow?", back: "A trigger, and one or more actions. The trigger is the starting action; actions are what happen when trigger is invoked." },
+          { front: "What are connectors in Power Automate?", back: "\"Connectors allow users to integrate and connect directly to a vast number of apps within the Microsoft Office 365 suite and across the web.\"" }
+        ],
+        mcq: [
+          { question: "In Power Automate, a workflow at a basic level is:", options: ["defining an action that triggers an event", "a database connection", "a UI component", "a template"], correct: 0 },
+          { question: "Flow templates are:", options: ["pre-built automation provided by Microsoft", "custom code only", "database schemas", "hardware drivers"], correct: 0 }
+        ]
+      },
+      {
+        name: "Power Automate Menus & Components",
+        summaryType: "bullet",
+        summaryContent: [
+          "When you sign in to Power Automate, you'll find these menus:",
+          "   • Action items — manage approvals and business process flows.",
+          "   • My flows — where your flows reside.",
+          "   • Create — start a new flow.",
+          "   • Templates — pre-built popular templates.",
+          "   • Connectors — connect from one service to another.",
+          "   • Data — access entities, connections, custom connectors, and gateways.",
+          "   • Monitor — view activity of all cloud and desktop flows.",
+          "   • AI Builder — build AI models and view created models.",
+          "   • Process advisor — create processes to streamline workflows.",
+          "   • Solutions — manage your solutions.",
+          "   • Learn — information to ramp up on Power Automate."
+        ],
+        flashcards: [
+          { front: "Where do you manage approvals and business process flows in Power Automate?", back: "Action items." },
+          { front: "Which menu allows you to view activity of all your cloud and desktop flows?", back: "Monitor." }
+        ],
+        mcq: [
+          { question: "To start a new flow in Power Automate, you would go to:", options: ["My flows", "Create", "Templates", "Solutions"], correct: 1 },
+          { question: "AI Builder in Power Automate is used to:", options: ["build AI models", "create connectors", "manage approvals", "view flow activity"], correct: 0 }
+        ]
+      },
+      {
+        name: "Child Properties & Screen Layout Dependencies",
+        summaryType: "bullet",
+        summaryContent: [
+          "Vertical & Horizontal Container Child Properties (set on individual controls):",
+          "   • Flexible Width/Flexible Height Property — sets position along primary axis.",
+          "   • Minimum Width/Minimum Height Property — defines smallest possible size of flexible container.",
+          "   • Fill Portions Property — defines what fraction of the screen a control takes up.",
+          "",
+          "Screen Layout Dependencies example formulas:",
+          "   Upper container: X=0, Y=0, Width=Parent.Width, Height=Parent.Height/2",
+          "   Lower container: X=0, Y=Parent.Height/2, Width=Parent.Width, Height=Parent.Height - Lower.Y",
+          "",
+          "To make responsive design: locate and size each control using formulas instead of absolute coordinate values."
+        ],
+        flashcards: [
+          { front: "What does the Fill Portions property define?", back: "\"Fill Portions Property - defines what fraction of the screen a control takes up. The property is only available for flexible controls.\"" },
+          { front: "How do you create a responsive design in Canvas Apps?", back: "\"To create a responsive design, you locate and size each control by using formulas instead of absolute (constant) coordinate values. These formulas express each control's position and size in terms of the overall screen size or relative to other controls.\"" }
+        ],
+        mcq: [
+          { question: "The Minimum Width property is available for:", options: ["all controls", "flexible controls only", "containers only", "labels only"], correct: 1 },
+          { question: "To have a container fill an entire screen, set its properties to:", options: ["X=10,Y=10", "X=0,Y=0,Width=Parent.Width,Height=Parent.Height", "Width=Screen.Width", "Fill=Screen"], correct: 1 }
+        ]
+      }
+    ],
+    finalMixed: [
+      { question: "What does 'master-instance manner' mean for Power Apps components?", options: ["Updates to master apply to copies in same app", "Each copy is independent", "Components cannot be updated", "Only one instance allowed"], correct: 0 },
+      { question: "Which container property determines the distance between controls?", options: ["Justify", "Align", "Gap", "Overflow"], correct: 2 },
+      { question: "To activate responsive design, you must turn off which setting?", options: ["Lock orientation", "Scale to fit", "Auto scale", "Dynamic layout"], correct: 1 },
+      { question: "In Power Automate, the starting action for a flow is called:", options: ["Trigger", "Action", "Connector", "Template"], correct: 0 },
+      { question: "Which container type allows controls to be positioned on top of one another?", options: ["Vertical Container", "Horizontal Container", "Container", "Flex Container"], correct: 2 },
+      { question: "The Align property for a horizontal container sets position along which axis?", options: ["Primary (left-right)", "Secondary (up-down)", "Z-axis", "Diagonal"], correct: 1 }
+    ]
+  };
+
+  function renderSummary(summaryType, content) {
+    if (summaryType === "bullet") {
+      if (!Array.isArray(content)) return `<div class="summary-text">⚠️ error</div>`;
+      let itemsHtml = '<ul class="bullet-summary">';
+      content.forEach(item => {
+        if (item.trim() === "") itemsHtml += '<li style="list-style: none; margin-bottom: 0.25rem;"></li>';
+        else itemsHtml += `<li>${item}</li>`;
+      });
+      itemsHtml += '</ul>';
+      return itemsHtml;
+    } else {
+      return `<div class="summary-text">${content}</div>`;
+    }
+  }
+
+  function buildReviewer() {
+    document.getElementById('page-title').innerHTML = `📱 ${reviewerData.title} | Dark Mode`;
+    const container = document.getElementById('sections-container');
+    container.innerHTML = '';
+    let totalMcqCount = 0;
+    reviewerData.sections.forEach((section, idx) => {
+      if (section.mcq) totalMcqCount += section.mcq.length;
+      const sectionDiv = document.createElement('div');
+      sectionDiv.className = 'section-card';
+      const summaryHtml = renderSummary(section.summaryType, section.summaryContent);
+      sectionDiv.innerHTML = `
+        <div class="section-title"><h2>📌 ${section.name}</h2></div>
+        <div class="summary-block">
+          <div class="summary-label">📖 SUMMARY · VERBATIM FROM HANDOUT</div>
+          ${summaryHtml}
+        </div>
+        <div class="flashcard-section">
+          <div class="flashcard-title">🃏 FLASHCARDS · exact definitions</div>
+          <div class="flashcard-grid" id="flashcards-${idx}"></div>
+        </div>
+        <div class="mcq-section">
+          <div class="mcq-title">✅ PRACTICE QUESTIONS</div>
+          <div id="mcq-list-${idx}"></div>
+        </div>
+      `;
+      container.appendChild(sectionDiv);
+
+      const flashcardContainer = document.getElementById(`flashcards-${idx}`);
+      if (section.flashcards && section.flashcards.length) {
+        section.flashcards.forEach((card) => {
+          const cardDiv = document.createElement('div');
+          cardDiv.className = 'flashcard-item';
+          cardDiv.innerHTML = `
+            <div class="flashcard-question">
+              <span>❓ ${card.front}</span>
+              <span class="flashcard-icon">▼</span>
+            </div>
+            <div class="flashcard-answer">${card.back}</div>
+          `;
+          const qDiv = cardDiv.querySelector('.flashcard-question');
+          qDiv.addEventListener('click', () => cardDiv.classList.toggle('open'));
+          flashcardContainer.appendChild(cardDiv);
+        });
+      } else {
+        flashcardContainer.innerHTML = '<div style="padding:0.5rem 0; color:#7e57c2;">✨ No flashcards</div>';
+      }
+
+      const mcqContainer = document.getElementById(`mcq-list-${idx}`);
+      if (section.mcq && section.mcq.length) {
+        section.mcq.forEach((item, qIdx) => {
+          const qDiv = document.createElement('div');
+          qDiv.className = 'quiz-question';
+          let optionsHtml = '';
+          item.options.forEach((opt, optIdx) => {
+            const letter = String.fromCharCode(65 + optIdx);
+            optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+          });
+          qDiv.innerHTML = `<div class="quiz-qtext">${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+          mcqContainer.appendChild(qDiv);
+          const optDivs = qDiv.querySelectorAll('.quiz-opt');
+          optDivs.forEach(optDiv => {
+            optDiv.addEventListener('click', () => {
+              if (qDiv.classList.contains('answered')) return;
+              const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+              const isCorrect = (selectedIdx === item.correct);
+              qDiv.classList.add('answered');
+              const allOpts = qDiv.querySelectorAll('.quiz-opt');
+              allOpts.forEach(o => o.classList.add('disabled'));
+              allOpts.forEach((o, idx2) => {
+                if (idx2 === item.correct) o.classList.add('correct-highlight');
+                if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+              });
+              const fb = qDiv.querySelector('.quiz-feedback');
+              fb.innerHTML = isCorrect ? '✓ Correct! Exact recall.' : `✗ Incorrect. Correct answer: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+            });
+          });
+        });
+      } else {
+        mcqContainer.innerHTML = '<div style="padding:0.5rem 0; color:#7e57c2;">⚡ No practice questions</div>';
+      }
+    });
+    renderFinalMixed();
+    document.getElementById('progress-stats').innerHTML = `${reviewerData.sections.length} sections · ${totalMcqCount} section questions + ${reviewerData.finalMixed.length} final review`;
+  }
+
+  function renderFinalMixed() {
+    const container = document.getElementById('final-mcq-list');
+    container.innerHTML = '';
+    reviewerData.finalMixed.forEach((item, idx) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'quiz-question';
+      let optionsHtml = '';
+      item.options.forEach((opt, optIdx) => {
+        const letter = String.fromCharCode(65 + optIdx);
+        optionsHtml += `<div class="quiz-opt" data-optidx="${optIdx}"><strong>${letter}.</strong> ${opt}</div>`;
+      });
+      qDiv.innerHTML = `<div class="quiz-qtext">🔁 ${item.question}</div><div class="quiz-options">${optionsHtml}</div><div class="quiz-feedback"></div>`;
+      container.appendChild(qDiv);
+      const optDivs = qDiv.querySelectorAll('.quiz-opt');
+      optDivs.forEach(optDiv => {
+        optDiv.addEventListener('click', () => {
+          if (qDiv.classList.contains('answered')) return;
+          const selectedIdx = parseInt(optDiv.getAttribute('data-optidx'));
+          const isCorrect = (selectedIdx === item.correct);
+          qDiv.classList.add('answered');
+          const allOpts = qDiv.querySelectorAll('.quiz-opt');
+          allOpts.forEach(o => o.classList.add('disabled'));
+          allOpts.forEach((o, idx2) => {
+            if (idx2 === item.correct) o.classList.add('correct-highlight');
+            if (idx2 === selectedIdx && !isCorrect) o.classList.add('wrong-highlight');
+          });
+          const fb = qDiv.querySelector('.quiz-feedback');
+          fb.innerHTML = isCorrect ? '✓ Correct! Well done.' : `✗ Incorrect. Correct: ${String.fromCharCode(65+item.correct)}. ${item.options[item.correct]}`;
+        });
+      });
+    });
+  }
+
+  document.getElementById('reset-final-btn').addEventListener('click', () => renderFinalMixed());
+  buildReviewer();
+</script>
+</body>
+</html>
